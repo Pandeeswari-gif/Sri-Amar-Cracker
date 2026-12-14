@@ -32,6 +32,8 @@ const allowedOrigins = [
   'http://localhost:5173',
   'http://127.0.0.1:5173',
   'http://localhost:3000',
+  'https://sri-amar-cracker.vercel.app',
+  'https://sri-amar-crackers.vercel.app',
   process.env.CLIENT_URL
 ].filter(Boolean);
 
@@ -66,14 +68,29 @@ app.get('/api/health', (req, res) => {
   res.json({
     status: 'ONLINE',
     service: 'Sri Amar Crackers E-Commerce Backend',
-    tagline: 'QUALITY CRACKERS FOR A BRIGHTER TOMORROW',
-    location: 'Sivakasi, Tamil Nadu - 626126',
+    tagline: 'Celebrate Every Moment with Brighter Joy!',
+    location: 'Sivakasi Mainroad, Thayilpatti, Sivakasi - 626126',
     contact: '7094183836',
     email: 'amargobi64@gmail.com',
     offer: '50% SPECIAL OFFER',
-    traditionalDevotion: ['ஸ்ரீகொத்தாளசுவாமி துணை', 'ஶ்ரீஅங்காளஈஸ்வரி துணை'],
     closing: 'Let Happiness Sparkle Always!',
     timestamp: new Date()
+  });
+});
+
+// Contact / Enquiry endpoint
+app.post('/api/contact', (req, res) => {
+  const { name, phone, email, subject, message } = req.body || {};
+  if (!name || !phone || !message) {
+    return res.status(400).json({
+      success: false,
+      message: 'Please provide your name, phone number, and enquiry message.'
+    });
+  }
+  console.log(`📩 New Customer Enquiry from ${name} (${phone}): ${subject || 'General'} - ${message}`);
+  res.status(201).json({
+    success: true,
+    message: 'Your enquiry has been received by Sri Amar Crackers. Our Sivakasi team will contact you shortly.'
   });
 });
 

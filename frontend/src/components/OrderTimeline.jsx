@@ -32,7 +32,7 @@ const OrderTimeline = ({ currentStatus, statusHistory = [] }) => {
     <div className="py-4">
       {/* Desktop Step Bar */}
       <div className="hidden sm:flex items-center justify-between relative">
-        <div className="absolute left-6 right-6 top-1/2 -translate-y-1/2 h-1 bg-stone-800 z-0" />
+        <div className="absolute left-6 right-6 top-1/2 -translate-y-1/2 h-1 bg-slate-800 z-0" />
         <div
           className="absolute left-6 top-1/2 -translate-y-1/2 h-1 bg-amber-500 z-0 transition-all duration-500"
           style={{
@@ -52,14 +52,14 @@ const OrderTimeline = ({ currentStatus, statusHistory = [] }) => {
                     ? 'bg-amber-500 text-black ring-4 ring-amber-500/30 scale-110 shadow-lg shadow-amber-500/50'
                     : isPassed
                     ? 'bg-amber-600 text-white'
-                    : 'bg-stone-800 text-stone-500 border border-stone-700'
+                    : 'bg-slate-800 text-slate-500 border border-slate-700'
                 }`}
               >
                 {isPassed ? <Check className="w-4 h-4 stroke-[3]" /> : idx + 1}
               </div>
               <span
                 className={`text-[11px] font-semibold mt-2 text-center max-w-[80px] leading-tight ${
-                  isCurrent ? 'text-amber-400 font-extrabold' : isPassed ? 'text-stone-200' : 'text-stone-600'
+                  isCurrent ? 'text-amber-400 font-extrabold' : isPassed ? 'text-slate-200' : 'text-slate-600'
                 }`}
               >
                 {step}
@@ -84,17 +84,17 @@ const OrderTimeline = ({ currentStatus, statusHistory = [] }) => {
                     ? 'bg-amber-500 text-black ring-2 ring-amber-400'
                     : isPassed
                     ? 'bg-amber-600 text-white'
-                    : 'bg-stone-800 text-stone-500'
+                    : 'bg-slate-800 text-slate-500'
                 }`}
               >
                 {isPassed ? <Check className="w-3.5 h-3.5 stroke-[3]" /> : idx + 1}
               </div>
               <div>
-                <div className={`text-xs font-bold ${isCurrent ? 'text-amber-400' : isPassed ? 'text-stone-200' : 'text-stone-500'}`}>
+                <div className={`text-xs font-bold ${isCurrent ? 'text-amber-400' : isPassed ? 'text-slate-200' : 'text-slate-500'}`}>
                   {step}
                 </div>
                 {historyEntry && (
-                  <div className="text-[10px] text-stone-400">
+                  <div className="text-[10px] text-slate-400">
                     {new Date(historyEntry.timestamp).toLocaleString()}
                     {historyEntry.note && ` — ${historyEntry.note}`}
                   </div>
@@ -110,7 +110,7 @@ const OrderTimeline = ({ currentStatus, statusHistory = [] }) => {
         <div className="mt-4 p-3 bg-amber-500/10 border border-amber-500/20 rounded-xl text-xs text-amber-200">
           <span className="font-bold">Latest Status Update: </span>
           {statusHistory[statusHistory.length - 1].note || `Status is currently: ${currentStatus}`}
-          <span className="text-stone-400 ml-2">
+          <span className="text-slate-400 ml-2">
             ({new Date(statusHistory[statusHistory.length - 1].timestamp).toLocaleDateString()})
           </span>
         </div>

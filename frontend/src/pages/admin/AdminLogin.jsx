@@ -36,18 +36,18 @@ const AdminLogin = () => {
         <div className="w-16 h-16 rounded-2xl bg-amber-500/20 text-amber-400 border border-amber-500/40 flex items-center justify-center mx-auto">
           <ShieldCheck className="w-8 h-8" />
         </div>
-        <h1 className="text-2xl sm:text-3xl font-black text-stone-100">
+        <h1 className="text-2xl sm:text-3xl font-black text-white">
           Admin Portal Access
         </h1>
-        <p className="text-xs text-stone-400">
+        <p className="text-xs text-slate-400">
           Sri Amar Crackers Store & Inventory Management
         </p>
       </div>
 
-      <div className="p-8 rounded-3xl bg-[#180a26] border border-amber-500/30 space-y-6">
+      <div className="p-8 rounded-3xl bg-[#0b1633] border border-amber-500/30 space-y-6">
         <form onSubmit={handleAdminLogin} className="space-y-4">
           <div>
-            <label className="block text-xs font-semibold text-stone-300 mb-1">
+            <label className="block text-xs font-semibold text-slate-300 mb-1">
               Admin Email / Username
             </label>
             <div className="relative">
@@ -56,14 +56,14 @@ const AdminLogin = () => {
                 required
                 value={loginId}
                 onChange={(e) => setLoginId(e.target.value)}
-                className="w-full bg-[#10051a] text-sm text-stone-100 pl-10 pr-3 py-3 rounded-xl border border-stone-800 focus:border-amber-400 focus:outline-none"
+                className="w-full bg-[#040814] text-sm text-white pl-10 pr-3 py-3 rounded-xl border border-slate-800 focus:border-amber-400 focus:outline-none"
               />
               <User className="w-4 h-4 text-amber-400 absolute left-3.5 top-3.5" />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-stone-300 mb-1">
+            <label className="block text-xs font-semibold text-slate-300 mb-1">
               Admin Password
             </label>
             <div className="relative">
@@ -72,7 +72,7 @@ const AdminLogin = () => {
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full bg-[#10051a] text-sm text-stone-100 pl-10 pr-3 py-3 rounded-xl border border-stone-800 focus:border-amber-400 focus:outline-none"
+                className="w-full bg-[#040814] text-sm text-white pl-10 pr-3 py-3 rounded-xl border border-slate-800 focus:border-amber-400 focus:outline-none"
               />
               <Lock className="w-4 h-4 text-amber-400 absolute left-3.5 top-3.5" />
             </div>
@@ -81,13 +81,13 @@ const AdminLogin = () => {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full py-3.5 px-6 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-black text-sm flex items-center justify-center gap-2 transition-colors"
+            className="w-full py-3.5 px-6 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm flex items-center justify-center gap-2 transition-colors"
           >
             {submitting ? 'Verifying Admin...' : 'Authenticate as Admin'} <ArrowRight className="w-4 h-4" />
           </button>
         </form>
 
-        <div className="pt-4 border-t border-stone-800 text-center text-xs text-stone-500">
+        <div className="pt-4 border-t border-slate-800 text-center text-xs text-slate-500">
           Return to <Link to="/" className="text-amber-400 font-bold hover:underline">Customer Store</Link>
         </div>
       </div>

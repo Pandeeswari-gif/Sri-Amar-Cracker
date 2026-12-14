@@ -130,10 +130,10 @@ const CheckoutPage = () => {
         <span className="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold uppercase tracking-wider">
           Safe & Secure Sivakasi Checkout
         </span>
-        <h1 className="text-2xl sm:text-4xl font-black text-stone-100">
+        <h1 className="text-2xl sm:text-4xl font-black text-white">
           Delivery Address & Payment
         </h1>
-        <p className="text-xs text-stone-400">
+        <p className="text-xs text-slate-400">
           Complete your delivery details for prompt All India dispatch from Sivakasi Mainroad.
         </p>
       </div>
@@ -143,15 +143,15 @@ const CheckoutPage = () => {
         {/* Shipping Form (Left 2 cols) */}
         <div className="lg:col-span-2 space-y-6">
           
-          <div className="p-6 rounded-3xl bg-[#180a26] border border-amber-500/30 space-y-5">
-            <h2 className="text-lg font-black text-stone-100 flex items-center gap-2 pb-3 border-b border-stone-800">
+          <div className="p-6 rounded-3xl bg-[#0b1633] border border-amber-500/30 space-y-5">
+            <h2 className="text-lg font-black text-white flex items-center gap-2 pb-3 border-b border-slate-800">
               <Truck className="w-5 h-5 text-amber-400" />
               1. Customer & Shipping Address
             </h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-stone-300 mb-1">
+                <label className="block text-xs font-semibold text-slate-300 mb-1">
                   Full Name *
                 </label>
                 <input
@@ -161,12 +161,12 @@ const CheckoutPage = () => {
                   value={formData.name}
                   onChange={handleChange}
                   placeholder="e.g. Ramesh Sivakumar"
-                  className="w-full bg-[#10051a] text-sm text-stone-100 p-3 rounded-xl border border-stone-800 focus:border-amber-400 focus:outline-none"
+                  className="w-full bg-[#040814] text-sm text-white p-3 rounded-xl border border-slate-800 focus:border-amber-400 focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-stone-300 mb-1">
+                <label className="block text-xs font-semibold text-slate-300 mb-1">
                   Mobile Phone Number *
                 </label>
                 <input
@@ -176,12 +176,12 @@ const CheckoutPage = () => {
                   value={formData.phone}
                   onChange={handleChange}
                   placeholder="10-digit mobile number"
-                  className="w-full bg-[#10051a] text-sm text-stone-100 p-3 rounded-xl border border-stone-800 focus:border-amber-400 focus:outline-none"
+                  className="w-full bg-[#040814] text-sm text-white p-3 rounded-xl border border-slate-800 focus:border-amber-400 focus:outline-none"
                 />
               </div>
 
               <div className="sm:col-span-2">
-                <label className="block text-xs font-semibold text-stone-300 mb-1">
+                <label className="block text-xs font-semibold text-slate-300 mb-1">
                   Email Address
                 </label>
                 <input
@@ -190,12 +190,12 @@ const CheckoutPage = () => {
                   value={formData.email}
                   onChange={handleChange}
                   placeholder="For order tracking updates"
-                  className="w-full bg-[#10051a] text-sm text-stone-100 p-3 rounded-xl border border-stone-800 focus:border-amber-400 focus:outline-none"
+                  className="w-full bg-[#040814] text-sm text-white p-3 rounded-xl border border-slate-800 focus:border-amber-400 focus:outline-none"
                 />
               </div>
 
               <div className="sm:col-span-2">
-                <label className="block text-xs font-semibold text-stone-300 mb-1">
+                <label className="block text-xs font-semibold text-slate-300 mb-1">
                   Street Address / Door No / Landmark *
                 </label>
                 <input
@@ -205,12 +205,12 @@ const CheckoutPage = () => {
                   value={formData.street}
                   onChange={handleChange}
                   placeholder="House number, apartment, street name"
-                  className="w-full bg-[#10051a] text-sm text-stone-100 p-3 rounded-xl border border-stone-800 focus:border-amber-400 focus:outline-none"
+                  className="w-full bg-[#040814] text-sm text-white p-3 rounded-xl border border-slate-800 focus:border-amber-400 focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-stone-300 mb-1">
+                <label className="block text-xs font-semibold text-slate-300 mb-1">
                   City / Town *
                 </label>
                 <input
@@ -220,12 +220,12 @@ const CheckoutPage = () => {
                   value={formData.city}
                   onChange={handleChange}
                   placeholder="e.g. Madurai / Chennai"
-                  className="w-full bg-[#10051a] text-sm text-stone-100 p-3 rounded-xl border border-stone-800 focus:border-amber-400 focus:outline-none"
+                  className="w-full bg-[#040814] text-sm text-white p-3 rounded-xl border border-slate-800 focus:border-amber-400 focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-stone-300 mb-1">
+                <label className="block text-xs font-semibold text-slate-300 mb-1">
                   District
                 </label>
                 <input
@@ -234,12 +234,12 @@ const CheckoutPage = () => {
                   value={formData.district}
                   onChange={handleChange}
                   placeholder="District"
-                  className="w-full bg-[#10051a] text-sm text-stone-100 p-3 rounded-xl border border-stone-800 focus:border-amber-400 focus:outline-none"
+                  className="w-full bg-[#040814] text-sm text-white p-3 rounded-xl border border-slate-800 focus:border-amber-400 focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-stone-300 mb-1">
+                <label className="block text-xs font-semibold text-slate-300 mb-1">
                   State *
                 </label>
                 <input
@@ -249,12 +249,12 @@ const CheckoutPage = () => {
                   value={formData.state}
                   onChange={handleChange}
                   placeholder="State"
-                  className="w-full bg-[#10051a] text-sm text-stone-100 p-3 rounded-xl border border-stone-800 focus:border-amber-400 focus:outline-none"
+                  className="w-full bg-[#040814] text-sm text-white p-3 rounded-xl border border-slate-800 focus:border-amber-400 focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-stone-300 mb-1">
+                <label className="block text-xs font-semibold text-slate-300 mb-1">
                   PIN Code *
                 </label>
                 <input
@@ -264,12 +264,12 @@ const CheckoutPage = () => {
                   value={formData.pinCode}
                   onChange={handleChange}
                   placeholder="6-digit PIN"
-                  className="w-full bg-[#10051a] text-sm text-stone-100 p-3 rounded-xl border border-stone-800 focus:border-amber-400 focus:outline-none"
+                  className="w-full bg-[#040814] text-sm text-white p-3 rounded-xl border border-slate-800 focus:border-amber-400 focus:outline-none"
                 />
               </div>
 
               <div className="sm:col-span-2">
-                <label className="block text-xs font-semibold text-stone-300 mb-1">
+                <label className="block text-xs font-semibold text-slate-300 mb-1">
                   Order / Delivery Instructions (Optional)
                 </label>
                 <textarea
@@ -278,15 +278,15 @@ const CheckoutPage = () => {
                   value={formData.notes}
                   onChange={handleChange}
                   placeholder="e.g. Please deliver in morning, festival gift packing"
-                  className="w-full bg-[#10051a] text-sm text-stone-100 p-3 rounded-xl border border-stone-800 focus:border-amber-400 focus:outline-none"
+                  className="w-full bg-[#040814] text-sm text-white p-3 rounded-xl border border-slate-800 focus:border-amber-400 focus:outline-none"
                 />
               </div>
             </div>
           </div>
 
           {/* Payment Method Selector */}
-          <div className="p-6 rounded-3xl bg-[#180a26] border border-amber-500/30 space-y-4">
-            <h2 className="text-lg font-black text-stone-100 flex items-center gap-2 pb-3 border-b border-stone-800">
+          <div className="p-6 rounded-3xl bg-[#0b1633] border border-amber-500/30 space-y-4">
+            <h2 className="text-lg font-black text-white flex items-center gap-2 pb-3 border-b border-slate-800">
               <CreditCard className="w-5 h-5 text-amber-400" />
               2. Payment Method
             </h2>
@@ -296,8 +296,8 @@ const CheckoutPage = () => {
               <label
                 className={`p-4 rounded-2xl border cursor-pointer transition-all flex flex-col justify-between ${
                   paymentMethod === 'COD'
-                    ? 'bg-amber-500/20 border-amber-400 text-stone-100'
-                    : 'bg-[#10051a] border-stone-800 text-stone-400 hover:border-stone-700'
+                    ? 'bg-amber-500/20 border-amber-400 text-white'
+                    : 'bg-[#040814] border-slate-800 text-slate-400 hover:border-slate-700'
                 }`}
               >
                 <div className="flex items-center justify-between mb-2">
@@ -313,16 +313,16 @@ const CheckoutPage = () => {
                     Active
                   </span>
                 </div>
-                <div className="font-black text-sm text-stone-100">Cash on Delivery (COD)</div>
-                <div className="text-[11px] text-stone-400 mt-1">Pay comfortably upon delivery in India</div>
+                <div className="font-black text-sm text-white">Cash on Delivery (COD)</div>
+                <div className="text-[11px] text-slate-400 mt-1">Pay comfortably upon delivery in India</div>
               </label>
 
               {/* WhatsApp Payment / Order */}
               <label
                 className={`p-4 rounded-2xl border cursor-pointer transition-all flex flex-col justify-between ${
                   paymentMethod === 'WHATSAPP'
-                    ? 'bg-green-950/40 border-green-500 text-stone-100'
-                    : 'bg-[#10051a] border-stone-800 text-stone-400 hover:border-stone-700'
+                    ? 'bg-green-950/40 border-green-500 text-white'
+                    : 'bg-[#040814] border-slate-800 text-slate-400 hover:border-slate-700'
                 }`}
               >
                 <div className="flex items-center justify-between mb-2">
@@ -336,16 +336,16 @@ const CheckoutPage = () => {
                   />
                   <MessageCircle className="w-4 h-4 text-green-400" />
                 </div>
-                <div className="font-black text-sm text-stone-100">WhatsApp Confirmation</div>
-                <div className="text-[11px] text-stone-400 mt-1">Direct invoice & UPI over 7094183836</div>
+                <div className="font-black text-sm text-white">WhatsApp Confirmation</div>
+                <div className="text-[11px] text-slate-400 mt-1">Direct invoice & UPI over 7094183836</div>
               </label>
 
               {/* Razorpay Ready Architecture */}
               <label
                 className={`p-4 rounded-2xl border cursor-pointer transition-all flex flex-col justify-between ${
                   paymentMethod === 'RAZORPAY'
-                    ? 'bg-amber-500/20 border-amber-400 text-stone-100'
-                    : 'bg-[#10051a] border-stone-800 text-stone-400 hover:border-stone-700'
+                    ? 'bg-amber-500/20 border-amber-400 text-white'
+                    : 'bg-[#040814] border-slate-800 text-slate-400 hover:border-slate-700'
                 }`}
               >
                 <div className="flex items-center justify-between mb-2">
@@ -361,8 +361,8 @@ const CheckoutPage = () => {
                     Online Pay
                   </span>
                 </div>
-                <div className="font-black text-sm text-stone-100">Razorpay / UPI / Cards</div>
-                <div className="text-[11px] text-stone-400 mt-1">Secure payment gateway integration</div>
+                <div className="font-black text-sm text-white">Razorpay / UPI / Cards</div>
+                <div className="text-[11px] text-slate-400 mt-1">Secure payment gateway integration</div>
               </label>
             </div>
           </div>
@@ -371,15 +371,15 @@ const CheckoutPage = () => {
 
         {/* Order Summary & Confirmation Button (Right 1 col) */}
         <div className="space-y-6">
-          <div className="p-6 rounded-3xl bg-[#180a26] border border-amber-500/30 space-y-5 sticky top-28">
-            <h2 className="text-lg font-black text-stone-100 pb-3 border-b border-stone-800">
+          <div className="p-6 rounded-3xl bg-[#0b1633] border border-amber-500/30 space-y-5 sticky top-28">
+            <h2 className="text-lg font-black text-white pb-3 border-b border-slate-800">
               Order Confirmation
             </h2>
 
             {/* Items mini list */}
             <div className="max-h-48 overflow-y-auto space-y-2 pr-1 custom-scrollbar text-xs">
               {cart.map(item => (
-                <div key={item.productNumber} className="flex justify-between items-center text-stone-300">
+                <div key={item.productNumber} className="flex justify-between items-center text-slate-300">
                   <span className="truncate max-w-[180px]">
                     {item.quantity} × {item.name}
                   </span>
@@ -391,12 +391,12 @@ const CheckoutPage = () => {
             </div>
 
             {/* Cost Breakdown */}
-            <div className="space-y-2 pt-3 border-t border-stone-800 text-xs">
-              <div className="flex justify-between text-stone-300">
+            <div className="space-y-2 pt-3 border-t border-slate-800 text-xs">
+              <div className="flex justify-between text-slate-300">
                 <span>Subtotal ({totalItems} items):</span>
-                <span className="font-bold text-stone-100">₹{subtotal}</span>
+                <span className="font-bold text-white">₹{subtotal}</span>
               </div>
-              <div className="flex justify-between text-stone-300">
+              <div className="flex justify-between text-slate-300">
                 <span>Delivery:</span>
                 <span className="font-bold">
                   {deliveryCharge === 0 ? <span className="text-green-400">FREE</span> : `₹${deliveryCharge}`}
@@ -408,8 +408,8 @@ const CheckoutPage = () => {
                   <span className="font-bold">-₹{discount}</span>
                 </div>
               )}
-              <div className="pt-2 border-t border-stone-800 flex justify-between items-baseline text-lg font-black">
-                <span className="text-stone-100">Total Payable:</span>
+              <div className="pt-2 border-t border-slate-800 flex justify-between items-baseline text-lg font-black">
+                <span className="text-white">Total Payable:</span>
                 <span className="text-2xl text-amber-400">₹{total}</span>
               </div>
             </div>
@@ -418,7 +418,7 @@ const CheckoutPage = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-4 px-6 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-stone-950 font-black text-sm flex items-center justify-center gap-2 shadow-xl shadow-amber-950/60 active:scale-[0.99] transition-all"
+              className="w-full py-4 px-6 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-slate-950 font-black text-sm flex items-center justify-center gap-2 shadow-xl shadow-amber-950/60 active:scale-[0.99] transition-all"
             >
               {loading ? (
                 <span>Confirming Order...</span>
@@ -430,8 +430,8 @@ const CheckoutPage = () => {
               )}
             </button>
 
-            <div className="text-[11px] text-stone-400 text-center space-y-1">
-              <div className="flex items-center justify-center gap-1.5 text-stone-300 font-semibold">
+            <div className="text-[11px] text-slate-400 text-center space-y-1">
+              <div className="flex items-center justify-center gap-1.5 text-slate-300 font-semibold">
                 <Lock className="w-3.5 h-3.5 text-amber-400" /> Safe Encrypted Checkout
               </div>
               <p>Direct from Sivakasi factory with strict quality assurance.</p>

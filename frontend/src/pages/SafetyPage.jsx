@@ -9,10 +9,10 @@ const SafetyPage = () => {
         <span className="px-3.5 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold uppercase tracking-wider">
           Safety First • Responsible Celebration
         </span>
-        <h1 className="text-3xl sm:text-5xl font-black text-stone-100">
+        <h1 className="text-3xl sm:text-5xl font-black text-white">
           Safety & Responsible Use Guidelines
         </h1>
-        <p className="text-sm text-stone-400">
+        <p className="text-sm text-slate-400">
           Sri Amar Crackers is committed to safe, responsible, and joyous festival celebrations for every family.
         </p>
       </div>
@@ -32,12 +32,12 @@ const SafetyPage = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         
         {/* DO's */}
-        <div className="p-6 rounded-3xl bg-[#140820] border border-green-500/30 space-y-4">
+        <div className="p-6 rounded-3xl bg-[#070e22] border border-green-500/30 space-y-4">
           <h2 className="text-lg font-black text-green-400 flex items-center gap-2">
             <CheckCircle2 className="w-5 h-5 text-green-400" />
             DO'S — Safe Practices
           </h2>
-          <ul className="space-y-3 text-xs sm:text-sm text-stone-300">
+          <ul className="space-y-3 text-xs sm:text-sm text-slate-300">
             <li className="flex items-start gap-2">
               <span className="text-green-400 font-bold">•</span>
               <span>Always light crackers in open outdoor areas away from dry grass, vehicles, and inflammable materials.</span>
@@ -52,7 +52,7 @@ const SafetyPage = () => {
             </li>
             <li className="flex items-start gap-2">
               <span className="text-green-400 font-bold">•</span>
-              <span>Use an incense stick (agarbatti) or sparkler to ignite the tip of the fuse from arm’s length.</span>
+              <span>Use an incense stick or sparkler to ignite the tip of the fuse from arm’s length.</span>
             </li>
             <li className="flex items-start gap-2">
               <span className="text-green-400 font-bold">•</span>
@@ -62,12 +62,12 @@ const SafetyPage = () => {
         </div>
 
         {/* DON'TS */}
-        <div className="p-6 rounded-3xl bg-[#140820] border border-red-500/30 space-y-4">
+        <div className="p-6 rounded-3xl bg-[#070e22] border border-red-500/30 space-y-4">
           <h2 className="text-lg font-black text-red-400 flex items-center gap-2">
             <XCircle className="w-5 h-5 text-red-400" />
             DON'TS — Strict Prohibitions
           </h2>
-          <ul className="space-y-3 text-xs sm:text-sm text-stone-300">
+          <ul className="space-y-3 text-xs sm:text-sm text-slate-300">
             <li className="flex items-start gap-2">
               <span className="text-red-400 font-bold">•</span>
               <span>NEVER ignite fireworks indoors, on balconies, or in confined stairwells.</span>
@@ -94,7 +94,7 @@ const SafetyPage = () => {
       </div>
 
       {/* Pet & Senior Care */}
-      <div className="p-6 rounded-3xl bg-[#180a26] border border-amber-500/20 space-y-3 text-xs sm:text-sm text-stone-300">
+      <div className="p-6 rounded-3xl bg-[#0b1633] border border-amber-500/20 space-y-3 text-xs sm:text-sm text-slate-300">
         <h3 className="font-bold text-amber-300 flex items-center gap-2">
           <Heart className="w-4 h-4 text-amber-400" /> Consideration for Seniors & Domestic Pets
         </h3>

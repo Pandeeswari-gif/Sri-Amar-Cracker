@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin
 Disallow: /account/orders
 
-Sitemap: https://sri-amar-crackers.vercel.app/sitemap.xml
+Sitemap: https://sri-amar-cracker.vercel.app/sitemap.xml

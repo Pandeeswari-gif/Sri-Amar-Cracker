@@ -3,69 +3,70 @@
 @tailwind utilities;
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
-    background-color: #0c0511;
-    color: #f3f4f6;
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #040814;
+    color: #f8fafc;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
   }
 }
 
-/* Custom festive scrollbar */
+/* Custom sleek navy & gold scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #0f0714;
+  background: #040814;
 }
 ::-webkit-scrollbar-thumb {
-  background: #d97706;
+  background: linear-gradient(180deg, #f59e0b 0%, #ea580c 100%);
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #f59e0b;
+  background: #fbbf24;
 }
 
-/* Festive Golden Shimmer & Glows */
+/* Premium Fireworks Theme Utilities */
 .gold-gradient-text {
-  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #d97706 100%);
+  background: linear-gradient(135deg, #fde68a 0%, #fbbf24 45%, #f97316 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-.festive-card {
-  background: rgba(30, 14, 46, 0.7);
-  backdrop-filter: blur(12px);
+.navy-glass-card {
+  background: linear-gradient(145deg, rgba(15, 28, 61, 0.85) 0%, rgba(7, 14, 34, 0.92) 100%);
+  backdrop-filter: blur(14px);
   border: 1px solid rgba(245, 158, 11, 0.18);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.festive-card:hover {
-  border-color: rgba(245, 158, 11, 0.45);
-  box-shadow: 0 10px 25px -5px rgba(245, 158, 11, 0.15);
+.navy-glass-card:hover {
+  border-color: rgba(251, 191, 36, 0.5);
+  box-shadow: 0 16px 36px -10px rgba(245, 158, 11, 0.18);
 }
 
-.festive-btn-primary {
-  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-  color: #11071d;
-  font-weight: 700;
-  transition: all 0.2s ease-in-out;
+.btn-gold-orange {
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #f97316 100%);
+  color: #040814;
+  font-weight: 800;
+  transition: all 0.25s ease;
 }
 
-.festive-btn-primary:hover {
-  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
-  box-shadow: 0 0 15px rgba(245, 158, 11, 0.5);
+.btn-gold-orange:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 8px 24px -4px rgba(249, 115, 22, 0.45);
   transform: translateY(-1px);
 }
 
-.festive-btn-red {
-  background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
-  color: #ffffff;
-  font-weight: 600;
-  transition: all 0.2s ease-in-out;
-}
-
-.festive-btn-red:hover {
-  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
-  box-shadow: 0 0 15px rgba(220, 38, 38, 0.4);
+.hero-subtle-grid {
+  background-image: radial-gradient(rgba(251, 191, 36, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
 }

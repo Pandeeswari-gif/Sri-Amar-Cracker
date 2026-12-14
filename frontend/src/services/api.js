@@ -6,7 +6,7 @@ const API_BASE = import.meta.env.VITE_API_URL || '/api';
 
 const api = axios.create({
   baseURL: API_BASE,
-  timeout: 15000,
+  timeout: 12000,
   headers: {
     'Content-Type': 'application/json'
   }
@@ -21,7 +21,7 @@ api.interceptors.request.use((config) => {
   return config;
 }, (error) => Promise.reject(error));
 
-// Fallback handlers if backend is booting / cold-starting
+// Fetch products with resilient client-side fallback when offline or cold-starting
 export const fetchProducts = async (params = {}) => {
   try {
     const res = await api.get('/products', { params });
@@ -30,43 +30,74 @@ export const fetchProducts = async (params = {}) => {
     console.warn('Backend unavailable, using catalog dataset fallback:', err.message);
   }
 
-  // Client-side fallback filter & search
   let filtered = [...productsData];
-  if (params.category && params.category !== 'All') {
+
+  if (params.category && params.category !== 'All' && params.category !== 'all') {
+    const target = params.category.toLowerCase().trim();
     filtered = filtered.filter(p =>
-      p.category.toLowerCase() === params.category.toLowerCase() ||
-      p.categorySlug === params.category.toLowerCase()
+      p.category.toLowerCase() === target ||
+      p.categorySlug.toLowerCase() === target
     );
   }
-  if (params.search) {
+
+  if (params.search && params.search.trim() !== '') {
     const q = params.search.toLowerCase().trim();
     filtered = filtered.filter(p =>
       p.name.toLowerCase().includes(q) ||
       p.category.toLowerCase().includes(q) ||
+      (p.description && p.description.toLowerCase().includes(q)) ||
       String(p.productNumber) === q
     );
   }
+
   if (params.isCombo === 'true' || params.isCombo === true) {
     filtered = filtered.filter(p => p.isCombo);
   } else if (params.isCombo === 'false' || params.isCombo === false) {
     filtered = filtered.filter(p => !p.isCombo);
   }
+
+  if (params.isFeatured === 'true' || params.isFeatured === true) {
+    filtered = filtered.filter(p => p.isFeatured);
+  }
+
+  if (params.isBestSeller === 'true' || params.isBestSeller === true) {
+    filtered = filtered.filter(p => p.isBestSeller);
+  }
+
+  if (params.maxPrice) {
+    const maxP = Number(params.maxPrice);
+    filtered = filtered.filter(p => p.offerPrice !== null && p.offerPrice <= maxP);
+  }
+
+  if (params.minPrice) {
+    const minP = Number(params.minPrice);
+    filtered = filtered.filter(p => p.offerPrice !== null && p.offerPrice >= minP);
+  }
+
   if (params.sort === 'price-asc') {
-    filtered.sort((a, b) => (a.offerPrice || 99999) - (b.offerPrice || 99999));
+    filtered.sort((a, b) => (a.offerPrice ?? 999999) - (b.offerPrice ?? 999999));
   } else if (params.sort === 'price-desc') {
-    filtered.sort((a, b) => (b.offerPrice || 0) - (a.offerPrice || 0));
+    filtered.sort((a, b) => (b.offerPrice ?? -1) - (a.offerPrice ?? -1));
   } else if (params.sort === 'name-asc') {
     filtered.sort((a, b) => a.name.localeCompare(b.name));
+  } else if (params.sort === 'name-desc') {
+    filtered.sort((a, b) => b.name.localeCompare(a.name));
   } else {
     filtered.sort((a, b) => a.productNumber - b.productNumber);
   }
 
+  const total = filtered.length;
+  const pageNum = parseInt(params.page || 1, 10);
+  const limitNum = parseInt(params.limit || 125, 10);
+  const start = (pageNum - 1) * limitNum;
+  const paginated = filtered.slice(start, start + limitNum);
+
   return {
     success: true,
-    total: filtered.length,
-    page: 1,
-    totalPages: 1,
-    products: filtered
+    total,
+    page: pageNum,
+    totalPages: Math.max(1, Math.ceil(total / limitNum)),
+    products: paginated
   };
 };
 
@@ -80,7 +111,9 @@ export const fetchProductById = async (id) => {
 
   const product = productsData.find(p => p._id === id || String(p.productNumber) === String(id));
   if (product) {
-    const related = productsData.filter(p => p.category === product.category && p.productNumber !== product.productNumber).slice(0, 4);
+    const related = productsData
+      .filter(p => p.category === product.category && p.productNumber !== product.productNumber)
+      .slice(0, 4);
     return {
       success: true,
       product,
@@ -96,10 +129,15 @@ export const fetchProductByNumber = async (num) => {
     const res = await api.get(`/products/number/${num}`);
     if (res.data && res.data.product) return res.data;
   } catch (err) {
-    // Fallback
+    // Fallback below
   }
   const product = productsData.find(p => p.productNumber === Number(num));
-  if (product) return { success: true, product };
+  if (product) {
+    const related = productsData
+      .filter(p => p.category === product.category && p.productNumber !== product.productNumber)
+      .slice(0, 4);
+    return { success: true, product, reviews: [], relatedProducts: related };
+  }
   throw new Error(`Product #${num} not found`);
 };
 
@@ -108,7 +146,7 @@ export const searchProductsInstant = async (query) => {
     const res = await api.get('/products/search/instant', { params: { q: query } });
     if (res.data && res.data.products) return res.data.products;
   } catch (err) {
-    // Fallback
+    // Fallback below
   }
   const q = query.toLowerCase().trim();
   return productsData.filter(p =>
@@ -202,6 +240,18 @@ export const fetchActiveCoupons = async () => {
 };
 
 // Reviews
+export const fetchApprovedReviews = async () => {
+  try {
+    const res = await api.get('/reviews/approved');
+    if (res.data && Array.isArray(res.data.reviews)) {
+      return res.data.reviews;
+    }
+    return [];
+  } catch (err) {
+    return [];
+  }
+};
+
 export const fetchProductReviews = async (productId) => {
   const res = await api.get(`/reviews/product/${productId}`);
   return res.data;
@@ -209,6 +259,12 @@ export const fetchProductReviews = async (productId) => {
 
 export const postReview = async (reviewData) => {
   const res = await api.post('/reviews', reviewData);
+  return res.data;
+};
+
+// Contact Enquiry
+export const submitContactEnquiry = async (payload) => {
+  const res = await api.post('/contact', payload);
   return res.data;
 };
 

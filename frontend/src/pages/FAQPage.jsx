@@ -46,10 +46,10 @@ const FAQPage = () => {
         <span className="px-3.5 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold uppercase tracking-wider">
           Help & Ordering Support
         </span>
-        <h1 className="text-3xl sm:text-5xl font-black text-stone-100">
+        <h1 className="text-3xl sm:text-5xl font-black text-white">
           Frequently Asked Questions
         </h1>
-        <p className="text-sm text-stone-400">
+        <p className="text-sm text-slate-400">
           Answers to common questions regarding catalog pricing, Sivakasi dispatch, and order tracking.
         </p>
       </div>
@@ -60,11 +60,11 @@ const FAQPage = () => {
           return (
             <div
               key={idx}
-              className="rounded-2xl bg-[#180a26] border border-amber-500/20 overflow-hidden transition-all"
+              className="rounded-2xl bg-[#0b1633] border border-amber-500/20 overflow-hidden transition-all"
             >
               <button
                 onClick={() => setOpenIndex(isOpen ? -1 : idx)}
-                className="w-full text-left p-5 flex items-center justify-between gap-4 font-bold text-stone-100 hover:text-amber-300 transition-colors"
+                className="w-full text-left p-5 flex items-center justify-between gap-4 font-bold text-white hover:text-amber-300 transition-colors"
               >
                 <span className="text-sm sm:text-base flex items-center gap-2.5">
                   <HelpCircle className="w-4 h-4 text-amber-400 shrink-0" />
@@ -74,7 +74,7 @@ const FAQPage = () => {
               </button>
 
               {isOpen && (
-                <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-stone-300 leading-relaxed border-t border-stone-800/60">
+                <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-slate-800/60">
                   {faq.a}
                 </div>
               )}
@@ -84,9 +84,9 @@ const FAQPage = () => {
       </div>
 
       {/* Still need help banner */}
-      <div className="p-6 rounded-3xl bg-[#1f0d33] border border-amber-500/30 text-center space-y-3">
-        <h3 className="font-bold text-stone-100 text-sm">Still have questions?</h3>
-        <p className="text-xs text-stone-400">Our Sivakasi store desk is happy to guide you.</p>
+      <div className="p-6 rounded-3xl bg-[#0f1e42] border border-amber-500/30 text-center space-y-3">
+        <h3 className="font-bold text-white text-sm">Still have questions?</h3>
+        <p className="text-xs text-slate-400">Our Sivakasi store desk is happy to guide you.</p>
         <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
           <a
             href="tel:7094183836"

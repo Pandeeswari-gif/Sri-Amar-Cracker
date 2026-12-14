@@ -54,25 +54,25 @@ const OrderSuccessPage = () => {
         <span className="inline-block px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 font-bold text-xs uppercase tracking-wider">
           Sri Amar Crackers Sivakasi
         </span>
-        <h1 className="text-3xl sm:text-4xl font-black text-stone-100">
+        <h1 className="text-3xl sm:text-4xl font-black text-white">
           Order Successfully Placed!
         </h1>
-        <p className="text-sm text-stone-300">
+        <p className="text-sm text-slate-300">
           Thank you for choosing Sri Amar Crackers. Your festival celebration order is registered.
         </p>
       </div>
 
       {/* Order Details Card */}
-      <div className="p-6 sm:p-8 rounded-3xl bg-[#180a26] border border-amber-500/30 space-y-6">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 border-b border-stone-800">
+      <div className="p-6 sm:p-8 rounded-3xl bg-[#0b1633] border border-amber-500/30 space-y-6">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 border-b border-slate-800">
           <div>
-            <span className="text-xs text-stone-400">Order Reference Number:</span>
+            <span className="text-xs text-slate-400">Order Reference Number:</span>
             <div className="text-2xl font-black text-amber-300 tracking-wider">
               {orderId}
             </div>
           </div>
           <div className="text-right">
-            <span className="text-xs text-stone-400">Status:</span>
+            <span className="text-xs text-slate-400">Status:</span>
             <div className="text-sm font-bold text-green-400">
               {order?.orderStatus || 'Order Placed'}
             </div>
@@ -81,7 +81,7 @@ const OrderSuccessPage = () => {
 
         {/* Live Timeline Component */}
         <div className="pt-2">
-          <h3 className="text-xs font-bold text-stone-400 uppercase tracking-wider mb-2">
+          <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">
             Order Progress Timeline:
           </h3>
           <OrderTimeline
@@ -91,7 +91,7 @@ const OrderSuccessPage = () => {
         </div>
 
         {/* Support & WhatsApp Actions */}
-        <div className="pt-4 border-t border-stone-800 flex flex-col sm:flex-row gap-3">
+        <div className="pt-4 border-t border-slate-800 flex flex-col sm:flex-row gap-3">
           <a
             href={`https://wa.me/917094183836?text=${whatsappMessage}`}
             target="_blank"
@@ -102,7 +102,7 @@ const OrderSuccessPage = () => {
           </a>
           <Link
             to={`/track?orderId=${encodeURIComponent(orderId)}`}
-            className="flex-1 py-3 px-4 rounded-xl bg-[#220d36] hover:bg-[#2c1244] text-amber-300 border border-amber-500/40 font-bold text-xs flex items-center justify-center gap-2"
+            className="flex-1 py-3 px-4 rounded-xl bg-[#0f1e42] hover:bg-[#162a5c] text-amber-300 border border-amber-500/40 font-bold text-xs flex items-center justify-center gap-2"
           >
             <Truck className="w-4 h-4" /> Live Tracking Page
           </Link>

@@ -26,12 +26,12 @@ export const ToastProvider = ({ children }) => {
         {toasts.map(toast => (
           <div
             key={toast.id}
-            className={`pointer-events-auto flex items-center justify-between p-4 rounded-xl shadow-2xl border backdrop-blur-md transition-all duration-300 animate-slide-in ${
+            className={`pointer-events-auto flex items-center justify-between p-4 rounded-2xl shadow-2xl border backdrop-blur-md transition-all duration-300 ${
               toast.type === 'success'
-                ? 'bg-amber-950/90 border-amber-500/50 text-amber-100 shadow-amber-950/50'
+                ? 'bg-[#0b1633]/95 border-amber-400/50 text-amber-100 shadow-black/60'
                 : toast.type === 'error'
-                ? 'bg-red-950/90 border-red-500/50 text-red-100 shadow-red-950/50'
-                : 'bg-stone-900/90 border-stone-700 text-stone-100 shadow-stone-950/50'
+                ? 'bg-orange-950/95 border-orange-500/60 text-orange-100 shadow-black/60'
+                : 'bg-[#070e22]/95 border-slate-700 text-slate-100 shadow-black/60'
             }`}
           >
             <div className="flex items-center gap-3">

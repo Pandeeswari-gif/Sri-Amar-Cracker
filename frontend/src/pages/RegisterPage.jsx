@@ -96,19 +96,19 @@ const RegisterPage = () => {
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold uppercase tracking-wider">
           <Sparkles className="w-3.5 h-3.5" /> 50% Festival Offer Registration
         </div>
-        <h1 className="text-2xl sm:text-4xl font-black text-stone-100">
+        <h1 className="text-2xl sm:text-4xl font-black text-white">
           Create Customer Account
         </h1>
-        <p className="text-xs text-stone-400">
+        <p className="text-xs text-slate-400">
           Sign up to track Sivakasi shipments, save festival cracker wishlists and checkout in 1 click.
         </p>
       </div>
 
-      <div className="p-6 sm:p-8 rounded-3xl bg-[#180a26] border border-amber-500/30">
+      <div className="p-6 sm:p-8 rounded-3xl bg-[#0b1633] border border-amber-500/30">
         <form onSubmit={handleSubmit} className="space-y-4">
           
           <div>
-            <label className="block text-xs font-semibold text-stone-300 mb-1">
+            <label className="block text-xs font-semibold text-slate-300 mb-1">
               Full Name *
             </label>
             <input
@@ -117,13 +117,13 @@ const RegisterPage = () => {
               value={formData.name}
               onChange={handleChange}
               placeholder="e.g. Meenakshi Sundaram"
-              className="w-full bg-[#10051a] text-sm text-stone-100 p-3 rounded-xl border border-stone-800 focus:border-amber-400 focus:outline-none"
+              className="w-full bg-[#040814] text-sm text-white p-3 rounded-xl border border-slate-800 focus:border-amber-400 focus:outline-none"
             />
             {errors.name && <p className="text-xs text-red-400 mt-1">{errors.name}</p>}
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-stone-300 mb-1">
+            <label className="block text-xs font-semibold text-slate-300 mb-1">
               Username * (3–50 chars: letters, numbers, dots, underscores only)
             </label>
             <input
@@ -132,14 +132,14 @@ const RegisterPage = () => {
               value={formData.username}
               onChange={handleChange}
               placeholder="e.g. sundaram_diwali"
-              className="w-full bg-[#10051a] text-sm text-stone-100 p-3 rounded-xl border border-stone-800 focus:border-amber-400 focus:outline-none"
+              className="w-full bg-[#040814] text-sm text-white p-3 rounded-xl border border-slate-800 focus:border-amber-400 focus:outline-none"
             />
             {errors.username && <p className="text-xs text-red-400 mt-1">{errors.username}</p>}
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-stone-300 mb-1">
+              <label className="block text-xs font-semibold text-slate-300 mb-1">
                 Email Address *
               </label>
               <input
@@ -148,13 +148,13 @@ const RegisterPage = () => {
                 value={formData.email}
                 onChange={handleChange}
                 placeholder="name@gmail.com"
-                className="w-full bg-[#10051a] text-sm text-stone-100 p-3 rounded-xl border border-stone-800 focus:border-amber-400 focus:outline-none"
+                className="w-full bg-[#040814] text-sm text-white p-3 rounded-xl border border-slate-800 focus:border-amber-400 focus:outline-none"
               />
               {errors.email && <p className="text-xs text-red-400 mt-1">{errors.email}</p>}
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-stone-300 mb-1">
+              <label className="block text-xs font-semibold text-slate-300 mb-1">
                 Mobile Phone *
               </label>
               <input
@@ -163,7 +163,7 @@ const RegisterPage = () => {
                 value={formData.phone}
                 onChange={handleChange}
                 placeholder="10-digit number"
-                className="w-full bg-[#10051a] text-sm text-stone-100 p-3 rounded-xl border border-stone-800 focus:border-amber-400 focus:outline-none"
+                className="w-full bg-[#040814] text-sm text-white p-3 rounded-xl border border-slate-800 focus:border-amber-400 focus:outline-none"
               />
               {errors.phone && <p className="text-xs text-red-400 mt-1">{errors.phone}</p>}
             </div>
@@ -171,7 +171,7 @@ const RegisterPage = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-stone-300 mb-1">
+              <label className="block text-xs font-semibold text-slate-300 mb-1">
                 Password * (min 6 chars)
               </label>
               <input
@@ -180,13 +180,13 @@ const RegisterPage = () => {
                 value={formData.password}
                 onChange={handleChange}
                 placeholder="At least 6 characters"
-                className="w-full bg-[#10051a] text-sm text-stone-100 p-3 rounded-xl border border-stone-800 focus:border-amber-400 focus:outline-none"
+                className="w-full bg-[#040814] text-sm text-white p-3 rounded-xl border border-slate-800 focus:border-amber-400 focus:outline-none"
               />
               {errors.password && <p className="text-xs text-red-400 mt-1">{errors.password}</p>}
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-stone-300 mb-1">
+              <label className="block text-xs font-semibold text-slate-300 mb-1">
                 Confirm Password *
               </label>
               <input
@@ -195,13 +195,13 @@ const RegisterPage = () => {
                 value={formData.confirmPassword}
                 onChange={handleChange}
                 placeholder="Repeat password"
-                className="w-full bg-[#10051a] text-sm text-stone-100 p-3 rounded-xl border border-stone-800 focus:border-amber-400 focus:outline-none"
+                className="w-full bg-[#040814] text-sm text-white p-3 rounded-xl border border-slate-800 focus:border-amber-400 focus:outline-none"
               />
               {errors.confirmPassword && <p className="text-xs text-red-400 mt-1">{errors.confirmPassword}</p>}
             </div>
           </div>
 
-          <div className="pt-2 border-t border-stone-800">
+          <div className="pt-2 border-t border-slate-800">
             <label className="block text-xs font-bold text-amber-400 uppercase tracking-wider mb-2">
               Default Delivery Address (Optional)
             </label>
@@ -212,7 +212,7 @@ const RegisterPage = () => {
                 value={formData.street}
                 onChange={handleChange}
                 placeholder="Street Address / House No."
-                className="w-full bg-[#10051a] text-sm text-stone-100 p-3 rounded-xl border border-stone-800 focus:border-amber-400 focus:outline-none"
+                className="w-full bg-[#040814] text-sm text-white p-3 rounded-xl border border-slate-800 focus:border-amber-400 focus:outline-none"
               />
               <div className="grid grid-cols-2 gap-3">
                 <input
@@ -221,7 +221,7 @@ const RegisterPage = () => {
                   value={formData.city}
                   onChange={handleChange}
                   placeholder="City"
-                  className="w-full bg-[#10051a] text-sm text-stone-100 p-3 rounded-xl border border-stone-800 focus:border-amber-400 focus:outline-none"
+                  className="w-full bg-[#040814] text-sm text-white p-3 rounded-xl border border-slate-800 focus:border-amber-400 focus:outline-none"
                 />
                 <input
                   type="text"
@@ -229,7 +229,7 @@ const RegisterPage = () => {
                   value={formData.pinCode}
                   onChange={handleChange}
                   placeholder="PIN Code"
-                  className="w-full bg-[#10051a] text-sm text-stone-100 p-3 rounded-xl border border-stone-800 focus:border-amber-400 focus:outline-none"
+                  className="w-full bg-[#040814] text-sm text-white p-3 rounded-xl border border-slate-800 focus:border-amber-400 focus:outline-none"
                 />
               </div>
             </div>
@@ -238,13 +238,13 @@ const RegisterPage = () => {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full py-3.5 px-6 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-black text-sm flex items-center justify-center gap-2 transition-colors mt-4"
+            className="w-full py-3.5 px-6 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm flex items-center justify-center gap-2 transition-colors mt-4"
           >
             {submitting ? 'Creating Account...' : 'Complete Registration'} <ArrowRight className="w-4 h-4" />
           </button>
         </form>
 
-        <div className="pt-4 border-t border-stone-800 text-center text-xs text-stone-400">
+        <div className="pt-4 border-t border-slate-800 text-center text-xs text-slate-400">
           Already registered?{' '}
           <Link to="/login" className="text-amber-400 font-bold hover:underline">
             Sign In here

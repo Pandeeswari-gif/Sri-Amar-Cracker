@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import {
-  Sparkles,
   ShoppingBag,
   Heart,
   Share2,
@@ -13,8 +12,7 @@ import {
   Star,
   CheckCircle2,
   ArrowLeft,
-  MessageCircle,
-  Package
+  MessageCircle
 } from 'lucide-react';
 import ProductCard from '../components/ProductCard';
 import { fetchProductById, fetchProductByNumber, postReview } from '../services/api';
@@ -22,22 +20,23 @@ import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../components/Toast';
+import { getProductImage, getCategoryFallbackImage } from '../utils/productImages';
 
 const ProductDetailsPage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const { addToCart } = useCart();
   const { toggleWishlist, isInWishlist } = useWishlist();
-  const { user, isAuthenticated } = useAuth();
+  const { isAuthenticated } = useAuth();
   const { showToast } = useToast();
 
   const [product, setProduct] = useState(null);
+  const [imgSrc, setImgSrc] = useState('/images/hero-fireworks.jpg');
   const [relatedProducts, setRelatedProducts] = useState([]);
   const [reviews, setReviews] = useState([]);
   const [quantity, setQuantity] = useState(1);
   const [loading, setLoading] = useState(true);
 
-  // Review submission state
   const [rating, setRating] = useState(5);
   const [reviewComment, setReviewComment] = useState('');
   const [submittingReview, setSubmittingReview] = useState(false);
@@ -55,6 +54,7 @@ const ProductDetailsPage = () => {
 
         if (res && res.product) {
           setProduct(res.product);
+          setImgSrc(getProductImage(res.product));
           setReviews(res.reviews || []);
           setRelatedProducts(res.relatedProducts || []);
         }
@@ -72,7 +72,7 @@ const ProductDetailsPage = () => {
     return (
       <div className="max-w-7xl mx-auto px-4 py-16 text-center">
         <div className="w-12 h-12 border-4 border-amber-400 border-t-transparent rounded-full animate-spin mx-auto mb-4" />
-        <p className="text-amber-300 font-bold">Loading Sri Amar Crackers Product...</p>
+        <p className="text-amber-300 font-bold">Loading Product Details...</p>
       </div>
     );
   }
@@ -80,9 +80,9 @@ const ProductDetailsPage = () => {
   if (!product) {
     return (
       <div className="max-w-3xl mx-auto px-4 py-20 text-center space-y-4">
-        <h2 className="text-2xl font-bold text-stone-200">Product Not Found</h2>
-        <p className="text-stone-400">The product you are looking for does not exist in the 2026 catalog.</p>
-        <Link to="/shop" className="inline-block px-6 py-2.5 rounded-xl bg-amber-500 text-black font-bold">
+        <h2 className="font-display text-2xl font-bold text-white">Product Not Found</h2>
+        <p className="text-slate-400">The product you are looking for does not exist in our catalog.</p>
+        <Link to="/shop" className="inline-block px-6 py-2.5 rounded-xl btn-gold-orange text-sm">
           Return to Shop
         </Link>
       </div>
@@ -90,12 +90,10 @@ const ProductDetailsPage = () => {
   }
 
   const isFavorited = isInWishlist(product.productNumber || product._id);
-  const imageUrl = (product.images && product.images[0]) ||
-    'https://images.unsplash.com/photo-1514565131-fce0801e5785?w=600&auto=format&fit=crop&q=70';
 
   const handleAddToCart = () => {
     addToCart(product, quantity);
-    showToast(`Added ${quantity} × ${product.name} to cart!`, 'success');
+    showToast(`Added ${quantity} x ${product.name} to cart!`, 'success');
   };
 
   const handleBuyNow = () => {
@@ -108,15 +106,15 @@ const ProductDetailsPage = () => {
       try {
         await navigator.share({
           title: `Sri Amar Crackers — ${product.name}`,
-          text: `Check out ${product.name} at 50% Special Offer from Sri Amar Crackers Sivakasi!`,
+          text: `Check out ${product.name} at Sri Amar Crackers Sivakasi!`,
           url: window.location.href
         });
       } catch (e) {
-        // User cancelled share
+        // Cancelled
       }
     } else {
       navigator.clipboard.writeText(window.location.href);
-      showToast('Link copied to clipboard!', 'info');
+      showToast('Product link copied to clipboard!', 'info');
     }
   };
 
@@ -151,10 +149,13 @@ const ProductDetailsPage = () => {
     }
   };
 
+  const whatsappEnquiryUrl = `https://wa.me/917094183836?text=${encodeURIComponent(
+    `Hello Sri Amar Crackers, I would like to enquire about #${product.productNumber} ${product.name} (Qty: ${quantity}).`
+  )}`;
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
-      
-      {/* Back to Shop Link */}
+
       <Link
         to="/shop"
         className="inline-flex items-center gap-2 text-xs font-bold text-amber-400 hover:text-amber-300"
@@ -162,123 +163,120 @@ const ProductDetailsPage = () => {
         <ArrowLeft className="w-4 h-4" /> Back to Catalog
       </Link>
 
-      {/* Main Product Details Card */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 bg-[#160824] border border-amber-500/20 rounded-3xl p-6 sm:p-10">
-        
-        {/* Left: Product Image */}
-        <div className="space-y-4">
-          <div className="relative aspect-square rounded-2xl overflow-hidden bg-[#10041a] border border-amber-500/20">
+      {/* Main Product Card */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 navy-glass-card rounded-3xl p-6 sm:p-10">
+
+        {/* Product Image */}
+        <div className="space-y-3">
+          <div className="relative aspect-square rounded-2xl overflow-hidden bg-[#040814] border border-amber-500/25">
             <img
-              src={imageUrl}
+              src={imgSrc}
               alt={product.name}
+              onError={() => setImgSrc(getCategoryFallbackImage(product.category))}
               className="w-full h-full object-cover"
             />
-            <div className="absolute top-4 left-4 bg-black/80 backdrop-blur-md px-3 py-1 rounded-lg text-amber-300 font-extrabold text-sm border border-amber-500/30">
+            <div className="absolute top-4 left-4 bg-[#040814]/85 backdrop-blur-md px-3 py-1 rounded-lg text-amber-300 font-extrabold text-sm border border-amber-500/35">
               #{product.productNumber}
             </div>
             {!product.isCall && !product.isNetNet && product.originalPrice && (
-              <div className="absolute top-4 right-4 bg-red-600 text-white font-black text-xs px-3 py-1 rounded-lg uppercase tracking-wider shadow-lg">
+              <div className="absolute top-4 right-4 bg-gradient-to-r from-orange-500 to-amber-500 text-slate-950 font-black text-xs px-3 py-1 rounded-lg uppercase tracking-wider shadow-lg">
                 50% SPECIAL OFFER
               </div>
             )}
           </div>
-          <div className="text-[11px] text-stone-400 text-center italic">
-            Authentic Sivakasi Manufacturing • Replaceable catalog slot
+          <div className="text-[11px] text-slate-400 text-center">
+            Direct Sivakasi Product • Safe Moisture-Proof Packing
           </div>
         </div>
 
-        {/* Right: Details & Buying Actions */}
+        {/* Details & Actions */}
         <div className="flex flex-col justify-between space-y-6">
-          
           <div className="space-y-3">
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <span className="text-xs font-bold text-amber-400 bg-amber-500/10 px-2.5 py-1 rounded-md border border-amber-500/30 uppercase">
                 {product.category}
               </span>
-              <span className="text-xs font-semibold text-stone-400">
+              <span className="text-xs font-semibold text-slate-300">
                 Pack: {product.packQuantity || product.packType || '1 Box'}
               </span>
             </div>
 
-            <h1 className="text-2xl sm:text-4xl font-black text-stone-100">
+            <h1 className="font-display text-2xl sm:text-4xl font-black text-white">
               {product.name}
             </h1>
 
-            {/* Rating Stars */}
-            <div className="flex items-center gap-2 text-xs">
-              <div className="flex text-amber-400">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
-                ))}
+            {reviews.length > 0 && (
+              <div className="flex items-center gap-2 text-xs">
+                <div className="flex text-amber-400">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
+                  ))}
+                </div>
+                <span className="text-slate-300 font-semibold">({reviews.length} Customer Reviews)</span>
               </div>
-              <span className="text-stone-300 font-bold">4.9/5</span>
-              <span className="text-stone-500">({reviews.length} Customer Reviews)</span>
-            </div>
+            )}
 
             {/* Price Box */}
-            <div className="p-4 rounded-2xl bg-[#220d36] border border-amber-500/30 my-4">
+            <div className="p-4 rounded-2xl bg-[#040814]/80 border border-amber-500/30 my-4">
               {product.isCall ? (
                 <div>
                   <div className="text-2xl font-black text-amber-400">CALL FOR PRICE</div>
-                  <p className="text-xs text-stone-300 mt-1">
-                    Contact Sivakasi sales desk at 7094183836 for current market wholesale rates.
+                  <p className="text-xs text-slate-300 mt-1">
+                    Contact Sivakasi sales desk at 7094183836 for current market rates.
                   </p>
                 </div>
               ) : product.isNetNet ? (
                 <div>
                   <div className="text-2xl font-black text-amber-400">NET NET RATE</div>
-                  <p className="text-xs text-stone-300 mt-1">
-                    Special net factory pricing applied directly at checkout.
+                  <p className="text-xs text-slate-300 mt-1">
+                    Special net factory pricing applied directly.
                   </p>
                 </div>
               ) : (
                 <div className="space-y-1">
-                  <div className="flex items-baseline gap-3">
+                  <div className="flex items-baseline gap-3 flex-wrap">
                     <span className="text-3xl sm:text-4xl font-black text-amber-400">
                       ₹{product.offerPrice}
                     </span>
                     {product.originalPrice && (
-                      <span className="text-base text-stone-400 line-through">
+                      <span className="text-base text-slate-500 line-through">
                         ₹{product.originalPrice}
                       </span>
                     )}
-                    <span className="px-2 py-0.5 rounded bg-green-950 text-green-400 text-xs font-bold border border-green-800">
+                    <span className="px-2.5 py-0.5 rounded-md bg-emerald-950 text-emerald-400 text-xs font-bold border border-emerald-700/60">
                       50% Special Offer
                     </span>
                   </div>
                   {product.originalPrice && (
-                    <div className="text-xs text-green-400 font-semibold">
-                      You save ₹{product.originalPrice - product.offerPrice} directly from Sivakasi factory!
+                    <div className="text-xs text-emerald-400 font-semibold">
+                      You save ₹{product.originalPrice - product.offerPrice} direct from Sivakasi!
                     </div>
                   )}
                 </div>
               )}
             </div>
 
-            {/* Description */}
-            <p className="text-sm text-stone-300 leading-relaxed">
-              {product.description || 'Authentic Sivakasi high-grade Diwali celebration cracker.'}
+            <p className="text-sm text-slate-300 leading-relaxed">
+              {product.description || 'Quality Sivakasi fireworks direct from Sri Amar Crackers.'}
             </p>
 
-            {/* In stock badge */}
-            <div className="flex items-center gap-2 text-xs font-semibold text-green-400 pt-1">
+            <div className="flex items-center gap-2 text-xs font-semibold text-emerald-400 pt-1">
               <CheckCircle2 className="w-4 h-4" />
-              <span>Available in Stock • Direct Sivakasi Dispatch</span>
+              <span>Available in Stock • All India Delivery</span>
             </div>
           </div>
 
-          {/* Quantity and Actions */}
-          <div className="space-y-4 pt-4 border-t border-stone-800">
+          <div className="space-y-4 pt-4 border-t border-slate-800">
             {!product.isCall && (
               <div className="flex items-center gap-4">
-                <span className="text-xs font-bold text-stone-400 uppercase tracking-wider">
+                <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">
                   Quantity:
                 </span>
-                <div className="flex items-center bg-[#10051a] border border-amber-500/30 rounded-xl p-1">
+                <div className="flex items-center bg-[#040814] border border-amber-500/35 rounded-xl p-1">
                   <button
                     onClick={() => setQuantity(q => Math.max(1, q - 1))}
-                    className="w-8 h-8 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-200 flex items-center justify-center font-bold"
-                    aria-label="Decrease"
+                    className="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-white flex items-center justify-center font-bold"
+                    aria-label="Decrease quantity"
                   >
                     <Minus className="w-3.5 h-3.5" />
                   </button>
@@ -287,8 +285,8 @@ const ProductDetailsPage = () => {
                   </span>
                   <button
                     onClick={() => setQuantity(q => q + 1)}
-                    className="w-8 h-8 rounded-lg bg-amber-500 hover:bg-amber-400 text-black flex items-center justify-center font-bold"
-                    aria-label="Increase"
+                    className="w-8 h-8 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 flex items-center justify-center font-bold"
+                    aria-label="Increase quantity"
                   >
                     <Plus className="w-3.5 h-3.5" />
                   </button>
@@ -299,32 +297,41 @@ const ProductDetailsPage = () => {
             <div className="flex flex-col sm:flex-row gap-3">
               {product.isCall ? (
                 <a
-                  href="https://wa.me/917094183836?text=Hello%20Sri%20Amar%20Crackers%2C%20please%20quote%20price%20for%20"
+                  href={whatsappEnquiryUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 py-3 px-6 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-black text-sm flex items-center justify-center gap-2"
+                  className="flex-1 py-3.5 px-6 rounded-xl btn-gold-orange text-sm flex items-center justify-center gap-2"
                 >
-                  <Phone className="w-4 h-4" /> Inquire Price: 7094183836
+                  <Phone className="w-4 h-4" /> Enquire Price: 7094183836
                 </a>
               ) : (
                 <>
                   <button
                     onClick={handleAddToCart}
-                    className="flex-1 py-3.5 px-6 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-stone-950 font-black text-sm flex items-center justify-center gap-2 shadow-lg shadow-amber-950/50"
+                    className="flex-1 py-3.5 px-6 rounded-xl btn-gold-orange text-sm flex items-center justify-center gap-2"
                   >
                     <ShoppingBag className="w-4 h-4" /> Add to Cart
                   </button>
                   <button
                     onClick={handleBuyNow}
-                    className="flex-1 py-3.5 px-6 rounded-xl bg-red-600 hover:bg-red-500 text-white font-black text-sm flex items-center justify-center gap-2 shadow-lg shadow-red-950/50"
+                    className="flex-1 py-3.5 px-6 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-black text-sm flex items-center justify-center gap-2 transition-colors"
                   >
                     Buy Now
                   </button>
                 </>
               )}
 
-              {/* Wishlist & Share */}
               <div className="flex gap-2">
+                <a
+                  href={whatsappEnquiryUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-3.5 rounded-xl bg-emerald-950/70 border border-emerald-700/60 text-emerald-300 hover:bg-emerald-900/80 transition-colors"
+                  title="WhatsApp Enquiry"
+                  aria-label="WhatsApp Enquiry"
+                >
+                  <MessageCircle className="w-5 h-5" />
+                </a>
                 <button
                   onClick={() => {
                     toggleWishlist(product);
@@ -332,66 +339,64 @@ const ProductDetailsPage = () => {
                   }}
                   className={`p-3.5 rounded-xl border transition-colors ${
                     isFavorited
-                      ? 'bg-red-600 border-red-500 text-white'
-                      : 'bg-[#10051a] border-amber-500/30 text-stone-300 hover:text-red-400'
+                      ? 'bg-orange-500 border-orange-400 text-white'
+                      : 'bg-[#040814] border-slate-700 text-slate-300 hover:text-orange-400'
                   }`}
                   title="Wishlist"
+                  aria-label="Wishlist"
                 >
                   <Heart className={`w-5 h-5 ${isFavorited ? 'fill-current' : ''}`} />
                 </button>
                 <button
                   onClick={handleShare}
-                  className="p-3.5 rounded-xl bg-[#10051a] border border-amber-500/30 text-stone-300 hover:text-amber-300 transition-colors"
+                  className="p-3.5 rounded-xl bg-[#040814] border border-slate-700 text-slate-300 hover:text-amber-300 transition-colors"
                   title="Share"
+                  aria-label="Share"
                 >
                   <Share2 className="w-5 h-5" />
                 </button>
               </div>
             </div>
 
-            {/* Quick trust strip */}
-            <div className="grid grid-cols-2 gap-3 pt-3 text-xs text-stone-400">
+            <div className="grid grid-cols-2 gap-3 pt-3 text-xs text-slate-400">
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-amber-400" />
-                <span>100% Genuine Sivakasi</span>
+                <span>Genuine Sivakasi Quality</span>
               </div>
               <div className="flex items-center gap-2">
                 <Truck className="w-4 h-4 text-amber-400" />
                 <span>All India Safe Delivery</span>
               </div>
             </div>
-
           </div>
-
         </div>
 
       </div>
 
-      {/* Customer Reviews Section */}
-      <section className="bg-[#160824] border border-amber-500/20 rounded-3xl p-6 sm:p-10 space-y-8">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-stone-800 pb-4">
+      {/* Customer Reviews */}
+      <section className="navy-glass-card rounded-3xl p-6 sm:p-10 space-y-8">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-slate-800 pb-4">
           <div>
-            <h2 className="text-xl sm:text-2xl font-black text-stone-100">
-              Verified Customer Reviews
+            <h2 className="font-display text-xl sm:text-2xl font-black text-white">
+              Customer Reviews
             </h2>
-            <p className="text-xs text-stone-400 mt-0.5">
-              Real feedback from families who purchased Sri Amar Crackers
+            <p className="text-xs text-slate-400 mt-0.5">
+              Verified reviews submitted by Sri Amar Crackers customers.
             </p>
           </div>
-          <div className="text-xs font-bold text-amber-400 bg-amber-500/10 px-3 py-1.5 rounded-lg border border-amber-500/30">
-            {reviews.length} Verified Submissions
+          <div className="text-xs font-bold text-amber-400 bg-amber-500/15 px-3 py-1.5 rounded-lg border border-amber-500/30">
+            {reviews.length} Reviews
           </div>
         </div>
 
-        {/* Review list */}
         <div className="space-y-4">
           {reviews.length === 0 ? (
-            <p className="text-xs text-stone-500 italic">
-              No customer reviews submitted yet. Be the first to share your experience!
+            <p className="text-xs text-slate-400">
+              No customer reviews submitted for this product yet. Be the first to share your feedback!
             </p>
           ) : (
             reviews.map((r, i) => (
-              <div key={r._id || i} className="p-4 rounded-2xl bg-[#1f0d33] border border-stone-800 space-y-2">
+              <div key={r._id || i} className="p-4 rounded-2xl bg-[#040814]/80 border border-slate-800 space-y-2">
                 <div className="flex items-center justify-between">
                   <div className="font-bold text-sm text-amber-300">{r.userName || 'Verified Buyer'}</div>
                   <div className="flex text-amber-400">
@@ -400,8 +405,8 @@ const ProductDetailsPage = () => {
                     ))}
                   </div>
                 </div>
-                <p className="text-xs text-stone-300">{r.comment}</p>
-                <div className="text-[10px] text-stone-500">
+                <p className="text-xs sm:text-sm text-slate-300">{r.comment}</p>
+                <div className="text-[10px] text-slate-500">
                   {r.createdAt ? new Date(r.createdAt).toLocaleDateString() : 'Verified Customer'}
                 </div>
               </div>
@@ -409,14 +414,13 @@ const ProductDetailsPage = () => {
           )}
         </div>
 
-        {/* Add Review Form */}
-        <form onSubmit={handleReviewSubmit} className="pt-6 border-t border-stone-800 space-y-4 max-w-xl">
-          <h3 className="text-sm font-bold text-stone-200 uppercase tracking-wider">
+        <form onSubmit={handleReviewSubmit} className="pt-6 border-t border-slate-800 space-y-4 max-w-xl">
+          <h3 className="text-sm font-bold text-white uppercase tracking-wider">
             Write a Review
           </h3>
 
           <div className="flex items-center gap-3">
-            <span className="text-xs text-stone-400">Your Rating:</span>
+            <span className="text-xs text-slate-400">Your Rating:</span>
             <div className="flex gap-1">
               {[1, 2, 3, 4, 5].map((val) => (
                 <button
@@ -425,7 +429,7 @@ const ProductDetailsPage = () => {
                   onClick={() => setRating(val)}
                   className="p-1 hover:scale-110 transition-transform"
                 >
-                  <Star className={`w-5 h-5 ${val <= rating ? 'fill-amber-400 text-amber-400' : 'text-stone-600'}`} />
+                  <Star className={`w-5 h-5 ${val <= rating ? 'fill-amber-400 text-amber-400' : 'text-slate-600'}`} />
                 </button>
               ))}
             </div>
@@ -433,29 +437,29 @@ const ProductDetailsPage = () => {
 
           <textarea
             rows="3"
-            placeholder="Share your experience with this cracker (packaging, sound, spark quality)..."
+            placeholder="Share your experience with this product..."
             value={reviewComment}
             onChange={(e) => setReviewComment(e.target.value)}
-            className="w-full bg-[#10051a] text-sm text-stone-100 placeholder-stone-500 p-3 rounded-xl border border-stone-800 focus:border-amber-400 focus:outline-none"
+            className="w-full bg-[#040814] text-sm text-white placeholder-slate-500 p-3 rounded-xl border border-slate-800 focus:border-amber-400 focus:outline-none"
           />
 
           <button
             type="submit"
             disabled={submittingReview}
-            className="px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-xs"
+            className="px-6 py-2.5 rounded-xl btn-gold-orange text-xs"
           >
             {submittingReview ? 'Submitting...' : 'Submit Review'}
           </button>
         </form>
       </section>
 
-      {/* Related Products Section */}
+      {/* Related Products */}
       {relatedProducts.length > 0 && (
         <section className="space-y-6">
-          <h2 className="text-xl sm:text-2xl font-black text-stone-100">
+          <h2 className="font-display text-xl sm:text-2xl font-black text-white">
             More in {product.category}
           </h2>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {relatedProducts.map(p => (
               <ProductCard key={p.productNumber} product={p} />
             ))}

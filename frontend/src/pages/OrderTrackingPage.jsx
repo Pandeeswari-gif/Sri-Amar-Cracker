@@ -52,35 +52,35 @@ const OrderTrackingPage = () => {
         <span className="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold uppercase tracking-wider">
           All India Delivery Tracking
         </span>
-        <h1 className="text-2xl sm:text-4xl font-black text-stone-100">
+        <h1 className="text-2xl sm:text-4xl font-black text-white">
           Track Your Festival Order
         </h1>
-        <p className="text-xs sm:text-sm text-stone-400">
+        <p className="text-xs sm:text-sm text-slate-400">
           Enter your Order Reference ID (e.g. SAC-2026-XXXX) to view live packing and dispatch progress.
         </p>
       </div>
 
       {/* Lookup Card */}
-      <div className="p-6 rounded-3xl bg-[#180a26] border border-amber-500/30">
+      <div className="p-6 rounded-3xl bg-[#0b1633] border border-amber-500/30">
         <form onSubmit={handleTrack} className="flex flex-col sm:flex-row gap-3">
           <input
             type="text"
             placeholder="Order ID (e.g. SAC-2026-1024)"
             value={orderId}
             onChange={(e) => setOrderId(e.target.value.toUpperCase())}
-            className="flex-1 bg-[#10051a] text-sm text-stone-100 placeholder-stone-500 px-4 py-3 rounded-xl border border-stone-800 focus:border-amber-400 focus:outline-none uppercase font-bold"
+            className="flex-1 bg-[#040814] text-sm text-white placeholder-slate-500 px-4 py-3 rounded-xl border border-slate-800 focus:border-amber-400 focus:outline-none uppercase font-bold"
           />
           <input
             type="tel"
             placeholder="Phone Number (Optional)"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
-            className="sm:w-52 bg-[#10051a] text-sm text-stone-100 placeholder-stone-500 px-4 py-3 rounded-xl border border-stone-800 focus:border-amber-400 focus:outline-none"
+            className="sm:w-52 bg-[#040814] text-sm text-white placeholder-slate-500 px-4 py-3 rounded-xl border border-slate-800 focus:border-amber-400 focus:outline-none"
           />
           <button
             type="submit"
             disabled={loading}
-            className="py-3 px-6 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-black text-sm flex items-center justify-center gap-2 shrink-0 transition-colors"
+            className="py-3 px-6 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm flex items-center justify-center gap-2 shrink-0 transition-colors"
           >
             <Search className="w-4 h-4" />
             {loading ? 'Searching...' : 'Track Order'}
@@ -90,14 +90,14 @@ const OrderTrackingPage = () => {
 
       {/* Result Section */}
       {order ? (
-        <div className="p-6 sm:p-8 rounded-3xl bg-[#180a26] border border-amber-500/30 space-y-6">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 border-b border-stone-800">
+        <div className="p-6 sm:p-8 rounded-3xl bg-[#0b1633] border border-amber-500/30 space-y-6">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 border-b border-slate-800">
             <div>
-              <span className="text-xs text-stone-400">Order ID:</span>
+              <span className="text-xs text-slate-400">Order ID:</span>
               <div className="text-xl font-black text-amber-300">{order.orderId}</div>
             </div>
             <div className="text-right">
-              <span className="text-xs text-stone-400">Current Status:</span>
+              <span className="text-xs text-slate-400">Current Status:</span>
               <div className="text-sm font-bold text-green-400">{order.orderStatus}</div>
             </div>
           </div>
@@ -108,14 +108,14 @@ const OrderTrackingPage = () => {
           />
 
           {/* Items & Shipping address breakdown */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-stone-800 text-xs">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-slate-800 text-xs">
             <div>
-              <h3 className="font-bold text-stone-200 uppercase tracking-wider mb-2">
+              <h3 className="font-bold text-slate-200 uppercase tracking-wider mb-2">
                 Order Items ({order.items?.length || 0}):
               </h3>
               <div className="space-y-1.5 max-h-40 overflow-y-auto pr-1">
                 {order.items?.map((item, idx) => (
-                  <div key={idx} className="flex justify-between text-stone-300">
+                  <div key={idx} className="flex justify-between text-slate-300">
                     <span>{item.quantity} × {item.name}</span>
                     <span className="font-bold text-amber-300">₹{item.price * item.quantity}</span>
                   </div>
@@ -124,14 +124,14 @@ const OrderTrackingPage = () => {
             </div>
 
             <div>
-              <h3 className="font-bold text-stone-200 uppercase tracking-wider mb-2">
+              <h3 className="font-bold text-slate-200 uppercase tracking-wider mb-2">
                 Shipping Details:
               </h3>
-              <div className="space-y-1 text-stone-400">
-                <div><span className="text-stone-300">Name:</span> {order.customerDetails?.name}</div>
-                <div><span className="text-stone-300">Phone:</span> {order.customerDetails?.phone}</div>
+              <div className="space-y-1 text-slate-400">
+                <div><span className="text-slate-300">Name:</span> {order.customerDetails?.name}</div>
+                <div><span className="text-slate-300">Phone:</span> {order.customerDetails?.phone}</div>
                 <div>
-                  <span className="text-stone-300">Address:</span> {order.shippingAddress?.street}, {order.shippingAddress?.city}, {order.shippingAddress?.state} - {order.shippingAddress?.pinCode}
+                  <span className="text-slate-300">Address:</span> {order.shippingAddress?.street}, {order.shippingAddress?.city}, {order.shippingAddress?.state} - {order.shippingAddress?.pinCode}
                 </div>
                 <div className="pt-2 font-bold text-amber-300">
                   Total: ₹{order.total} ({order.paymentMethod})
@@ -142,10 +142,10 @@ const OrderTrackingPage = () => {
 
         </div>
       ) : searched && !loading ? (
-        <div className="p-8 rounded-3xl bg-[#180a26] border border-stone-800 text-center space-y-3">
+        <div className="p-8 rounded-3xl bg-[#0b1633] border border-slate-800 text-center space-y-3">
           <AlertCircle className="w-10 h-10 text-amber-400 mx-auto" />
-          <h3 className="text-base font-bold text-stone-200">No Matching Order Found</h3>
-          <p className="text-xs text-stone-400 max-w-sm mx-auto">
+          <h3 className="text-base font-bold text-slate-200">No Matching Order Found</h3>
+          <p className="text-xs text-slate-400 max-w-sm mx-auto">
             Please check the Order ID entered or contact Sri Amar Crackers Sivakasi office at 7094183836 for assistance.
           </p>
         </div>

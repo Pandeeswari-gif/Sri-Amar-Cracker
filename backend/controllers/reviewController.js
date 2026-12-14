@@ -1,6 +1,21 @@
 const Review = require('../models/Review');
 const Product = require('../models/Product');
 
+// @desc Get approved reviews across store (for genuine testimonials)
+// @route GET /api/reviews/approved
+exports.getApprovedReviews = async (req, res) => {
+  try {
+    const reviews = await Review.find({ isApproved: true })
+      .populate('product', 'name productNumber category')
+      .sort({ createdAt: -1 })
+      .limit(6);
+
+    res.json({ success: true, reviews });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+};
+
 // @desc Get reviews for product
 // @route GET /api/reviews/product/:productId
 exports.getProductReviews = async (req, res) => {

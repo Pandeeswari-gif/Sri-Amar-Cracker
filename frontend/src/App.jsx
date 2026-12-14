@@ -8,6 +8,7 @@ import { ToastProvider } from './components/Toast';
 // Common Components
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import FloatingActions from './components/FloatingActions';
 
 // Customer Pages
 import HomePage from './pages/HomePage';
@@ -32,8 +33,8 @@ import NotFoundPage from './pages/NotFoundPage';
 // Admin Pages
 import AdminDashboard from './pages/admin/AdminDashboard';
 import AdminLogin from './pages/admin/AdminLogin';
-import AdminProducts from './pages/admin/AdminProducts';
 import AdminOrders from './pages/admin/AdminOrders';
+import AdminProducts from './pages/admin/AdminProducts';
 
 // Scroll to top helper
 const ScrollToTop = () => {
@@ -52,7 +53,7 @@ function App() {
           <WishlistProvider>
             <ToastProvider>
               <ScrollToTop />
-              <div className="min-h-screen flex flex-col bg-[#0c0511] text-stone-100 selection:bg-amber-500 selection:text-black">
+              <div className="min-h-screen flex flex-col bg-[#040814] text-slate-100 selection:bg-amber-400 selection:text-slate-950">
                 <Navbar />
                 <main className="flex-1">
                   <Routes>
@@ -91,6 +92,7 @@ function App() {
                   </Routes>
                 </main>
                 <Footer />
+                <FloatingActions />
               </div>
             </ToastProvider>
           </WishlistProvider>

@@ -44,18 +44,18 @@ const LoginPage = () => {
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold uppercase tracking-wider">
           <Sparkles className="w-3.5 h-3.5" /> Customer Account
         </div>
-        <h1 className="text-3xl font-black text-stone-100">
+        <h1 className="text-3xl font-black text-white">
           Sign In to Sri Amar
         </h1>
-        <p className="text-xs text-stone-400">
+        <p className="text-xs text-slate-400">
           Access your festival cracker orders, saved wishlist and delivery addresses.
         </p>
       </div>
 
-      <div className="p-8 rounded-3xl bg-[#180a26] border border-amber-500/30 space-y-6">
+      <div className="p-8 rounded-3xl bg-[#0b1633] border border-amber-500/30 space-y-6">
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-semibold text-stone-300 mb-1">
+            <label className="block text-xs font-semibold text-slate-300 mb-1">
               Username or Email *
             </label>
             <div className="relative">
@@ -65,14 +65,14 @@ const LoginPage = () => {
                 value={loginId}
                 onChange={(e) => setLoginId(e.target.value)}
                 placeholder="Username or email"
-                className="w-full bg-[#10051a] text-sm text-stone-100 placeholder-stone-500 pl-10 pr-3 py-3 rounded-xl border border-stone-800 focus:border-amber-400 focus:outline-none"
+                className="w-full bg-[#040814] text-sm text-white placeholder-slate-500 pl-10 pr-3 py-3 rounded-xl border border-slate-800 focus:border-amber-400 focus:outline-none"
               />
               <User className="w-4 h-4 text-amber-400 absolute left-3.5 top-3.5" />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-stone-300 mb-1">
+            <label className="block text-xs font-semibold text-slate-300 mb-1">
               Password *
             </label>
             <div className="relative">
@@ -82,7 +82,7 @@ const LoginPage = () => {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Enter password"
-                className="w-full bg-[#10051a] text-sm text-stone-100 placeholder-stone-500 pl-10 pr-3 py-3 rounded-xl border border-stone-800 focus:border-amber-400 focus:outline-none"
+                className="w-full bg-[#040814] text-sm text-white placeholder-slate-500 pl-10 pr-3 py-3 rounded-xl border border-slate-800 focus:border-amber-400 focus:outline-none"
               />
               <Lock className="w-4 h-4 text-amber-400 absolute left-3.5 top-3.5" />
             </div>
@@ -91,24 +91,24 @@ const LoginPage = () => {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full py-3.5 px-6 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-black text-sm flex items-center justify-center gap-2 transition-colors mt-2"
+            className="w-full py-3.5 px-6 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm flex items-center justify-center gap-2 transition-colors mt-2"
           >
             {submitting ? 'Authenticating...' : 'Sign In'} <ArrowRight className="w-4 h-4" />
           </button>
         </form>
 
-        <div className="pt-4 border-t border-stone-800 flex items-center justify-between text-xs">
-          <span className="text-stone-400">Don't have an account?</span>
+        <div className="pt-4 border-t border-slate-800 flex items-center justify-between text-xs">
+          <span className="text-slate-400">Don't have an account?</span>
           <Link to="/register" className="text-amber-400 font-bold hover:underline">
             Register here →
           </Link>
         </div>
 
         {/* Demo Accounts Helper */}
-        <div className="p-3 rounded-xl bg-[#12051d] border border-stone-800/80 text-[11px] text-stone-400 space-y-1">
+        <div className="p-3 rounded-xl bg-[#070e22] border border-slate-800/80 text-[11px] text-slate-400 space-y-1">
           <div className="font-bold text-amber-300">Quick Evaluation Accounts:</div>
-          <div>👤 Customer: <code className="text-stone-300">customer@sriamar.com</code> / <code className="text-stone-300">CustomerPass@123</code></div>
-          <div>🛡️ Admin: <code className="text-stone-300">admin@sriamar.com</code> / <code className="text-stone-300">AmarCrackers@2026</code></div>
+          <div>👤 Customer: <code className="text-slate-300">customer@sriamar.com</code> / <code className="text-slate-300">CustomerPass@123</code></div>
+          <div>🛡️ Admin: <code className="text-slate-300">admin@sriamar.com</code> / <code className="text-slate-300">AmarCrackers@2026</code></div>
         </div>
       </div>
     </div>

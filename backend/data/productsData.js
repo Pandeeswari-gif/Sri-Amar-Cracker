@@ -1482,7 +1482,7 @@ const productsData = [
     priceDisplay: '₹205',
     packType: '1 Box',
     packQuantity: '1000 Wala',
-    description: '1000 Wala grand festive roll for auspicious puja celebrations.',
+    description: '1000 Wala grand festive roll for joyful celebrations.',
     images: ['https://images.unsplash.com/photo-1508873696983-2df5293cb395?w=500&auto=format&fit=crop&q=60'],
     stock: 250,
     isAvailable: true,

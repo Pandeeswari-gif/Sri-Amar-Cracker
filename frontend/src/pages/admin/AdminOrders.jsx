@@ -82,24 +82,24 @@ const AdminOrders = () => {
           <Link to="/admin" className="text-xs text-amber-400 font-bold hover:underline flex items-center gap-1 mb-2">
             <ArrowLeft className="w-3.5 h-3.5" /> Back to Dashboard
           </Link>
-          <h1 className="text-2xl sm:text-3xl font-black text-stone-100 flex items-center gap-2">
+          <h1 className="text-2xl sm:text-3xl font-black text-white flex items-center gap-2">
             <PackageCheck className="w-7 h-7 text-amber-400" /> Order Fulfillment & Status Management
           </h1>
-          <p className="text-xs text-stone-400 mt-1">
+          <p className="text-xs text-slate-400 mt-1">
             Track customer shipments, mark dispatch, and update visual order delivery timelines.
           </p>
         </div>
 
         <button
           onClick={loadOrders}
-          className="p-3 bg-stone-900 border border-stone-800 rounded-xl text-stone-300 hover:text-amber-400 flex items-center gap-2 text-xs font-bold"
+          className="p-3 bg-slate-900 border border-slate-800 rounded-xl text-slate-300 hover:text-amber-400 flex items-center gap-2 text-xs font-bold"
         >
           <RefreshCw className="w-4 h-4" /> Refresh
         </button>
       </div>
 
       {/* Filter / Search Bar */}
-      <div className="p-4 rounded-2xl bg-[#180a26] border border-amber-500/20 flex flex-col sm:flex-row gap-3">
+      <div className="p-4 rounded-2xl bg-[#0b1633] border border-amber-500/20 flex flex-col sm:flex-row gap-3">
         <div className="relative flex-1">
           <input
             type="text"
@@ -107,15 +107,15 @@ const AdminOrders = () => {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && loadOrders()}
-            className="w-full bg-[#10051a] text-sm text-stone-100 pl-9 pr-3 py-2.5 rounded-xl border border-stone-800 focus:border-amber-400 focus:outline-none"
+            className="w-full bg-[#040814] text-sm text-white pl-9 pr-3 py-2.5 rounded-xl border border-slate-800 focus:border-amber-400 focus:outline-none"
           />
-          <Search className="w-4 h-4 text-stone-500 absolute left-3 top-3.5" />
+          <Search className="w-4 h-4 text-slate-500 absolute left-3 top-3.5" />
         </div>
 
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
-          className="bg-[#10051a] text-xs font-bold text-stone-200 px-4 py-2.5 rounded-xl border border-stone-800 focus:border-amber-400 focus:outline-none"
+          className="bg-[#040814] text-xs font-bold text-slate-200 px-4 py-2.5 rounded-xl border border-slate-800 focus:border-amber-400 focus:outline-none"
         >
           <option value="All">All Statuses</option>
           {STATUS_OPTIONS.map(st => (
@@ -125,16 +125,16 @@ const AdminOrders = () => {
       </div>
 
       {/* Orders Table */}
-      <div className="p-6 rounded-3xl bg-[#180a26] border border-amber-500/20 space-y-4">
+      <div className="p-6 rounded-3xl bg-[#0b1633] border border-amber-500/20 space-y-4">
         {loading ? (
-          <div className="p-8 text-center text-stone-400">Loading orders...</div>
+          <div className="p-8 text-center text-slate-400">Loading orders...</div>
         ) : orders.length === 0 ? (
-          <div className="p-10 text-center text-stone-400">No customer orders found matching filter.</div>
+          <div className="p-10 text-center text-slate-400">No customer orders found matching filter.</div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-stone-800 text-stone-400 uppercase tracking-wider">
+                <tr className="border-b border-slate-800 text-slate-400 uppercase tracking-wider">
                   <th className="py-3 px-2">Order ID</th>
                   <th className="py-3 px-2">Date</th>
                   <th className="py-3 px-2">Customer & Phone</th>
@@ -144,23 +144,23 @@ const AdminOrders = () => {
                   <th className="py-3 px-2 text-right">Update Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-stone-800/60">
+              <tbody className="divide-y divide-slate-800/60">
                 {orders.map((ord) => (
                   <tr key={ord._id || ord.orderId} className="hover:bg-amber-500/5 transition-colors">
                     <td className="py-3 px-2 font-bold text-amber-300">{ord.orderId}</td>
-                    <td className="py-3 px-2 text-stone-400">
+                    <td className="py-3 px-2 text-slate-400">
                       {new Date(ord.createdAt).toLocaleDateString()}
                     </td>
                     <td className="py-3 px-2">
-                      <div className="font-bold text-stone-100">{ord.customerDetails?.name}</div>
-                      <div className="text-[11px] text-stone-400">{ord.customerDetails?.phone}</div>
+                      <div className="font-bold text-white">{ord.customerDetails?.name}</div>
+                      <div className="text-[11px] text-slate-400">{ord.customerDetails?.phone}</div>
                     </td>
-                    <td className="py-3 px-2 text-stone-300">
+                    <td className="py-3 px-2 text-slate-300">
                       {ord.items?.length} varieties
                     </td>
                     <td className="py-3 px-2">
                       <div className="font-bold text-amber-400">₹{ord.total}</div>
-                      <div className="text-[10px] text-stone-400">{ord.paymentMethod}</div>
+                      <div className="text-[10px] text-slate-400">{ord.paymentMethod}</div>
                     </td>
                     <td className="py-3 px-2">
                       <span className="px-2 py-0.5 rounded font-bold text-[10px] bg-amber-500/20 text-amber-300 border border-amber-500/40">
@@ -171,7 +171,7 @@ const AdminOrders = () => {
                       <select
                         value={ord.orderStatus}
                         onChange={(e) => handleUpdateStatus(ord._id, e.target.value)}
-                        className="bg-[#10051a] text-xs font-bold text-amber-300 px-2 py-1.5 rounded-lg border border-stone-700"
+                        className="bg-[#040814] text-xs font-bold text-amber-300 px-2 py-1.5 rounded-lg border border-slate-700"
                       >
                         {STATUS_OPTIONS.map(st => (
                           <option key={st} value={st}>{st}</option>

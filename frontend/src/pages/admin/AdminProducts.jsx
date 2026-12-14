@@ -139,10 +139,10 @@ const AdminProducts = () => {
           <Link to="/admin" className="text-xs text-amber-400 font-bold hover:underline flex items-center gap-1 mb-2">
             <ArrowLeft className="w-3.5 h-3.5" /> Back to Dashboard
           </Link>
-          <h1 className="text-2xl sm:text-3xl font-black text-stone-100 flex items-center gap-2">
+          <h1 className="text-2xl sm:text-3xl font-black text-white flex items-center gap-2">
             <Package className="w-7 h-7 text-amber-400" /> Catalog & Inventory ({products.length} Products)
           </h1>
-          <p className="text-xs text-stone-400 mt-1">
+          <p className="text-xs text-slate-400 mt-1">
             Authoritative Sivakasi 2026 catalog items (1 to 117 + combos). Update stocks and pricing.
           </p>
         </div>
@@ -150,14 +150,14 @@ const AdminProducts = () => {
         <div className="flex gap-2">
           <button
             onClick={loadProducts}
-            className="p-3 bg-stone-900 border border-stone-800 rounded-xl text-stone-300 hover:text-amber-400"
+            className="p-3 bg-slate-900 border border-slate-800 rounded-xl text-slate-300 hover:text-amber-400"
             title="Reload"
           >
             <RefreshCw className="w-4 h-4" />
           </button>
           <button
             onClick={handleOpenAdd}
-            className="px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-black text-xs flex items-center gap-1.5"
+            className="px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs flex items-center gap-1.5"
           >
             <Plus className="w-4 h-4" /> Add New Product
           </button>
@@ -165,25 +165,25 @@ const AdminProducts = () => {
       </div>
 
       {/* Search & Category Filter Bar */}
-      <div className="p-4 rounded-2xl bg-[#180a26] border border-amber-500/20 flex flex-col sm:flex-row gap-3">
+      <div className="p-4 rounded-2xl bg-[#0b1633] border border-amber-500/20 flex flex-col sm:flex-row gap-3">
         <div className="relative flex-1">
           <input
             type="text"
             placeholder="Search by name, number (#1 to #117) or category..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full bg-[#10051a] text-sm text-stone-100 pl-9 pr-3 py-2.5 rounded-xl border border-stone-800 focus:border-amber-400 focus:outline-none"
+            className="w-full bg-[#040814] text-sm text-white pl-9 pr-3 py-2.5 rounded-xl border border-slate-800 focus:border-amber-400 focus:outline-none"
           />
-          <Search className="w-4 h-4 text-stone-500 absolute left-3 top-3.5" />
+          <Search className="w-4 h-4 text-slate-500 absolute left-3 top-3.5" />
         </div>
       </div>
 
       {/* Table */}
-      <div className="p-6 rounded-3xl bg-[#180a26] border border-amber-500/20 overflow-hidden">
+      <div className="p-6 rounded-3xl bg-[#0b1633] border border-amber-500/20 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-stone-800 text-stone-400 uppercase tracking-wider">
+              <tr className="border-b border-slate-800 text-slate-400 uppercase tracking-wider">
                 <th className="py-3 px-2">#</th>
                 <th className="py-3 px-2">Product Name</th>
                 <th className="py-3 px-2">Category</th>
@@ -194,19 +194,19 @@ const AdminProducts = () => {
                 <th className="py-3 px-2 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-stone-800/60">
+            <tbody className="divide-y divide-slate-800/60">
               {filteredProducts.map((p) => (
                 <tr key={p.productNumber} className="hover:bg-amber-500/5 transition-colors">
                   <td className="py-3 px-2 font-bold text-amber-300">#{p.productNumber}</td>
-                  <td className="py-3 px-2 font-bold text-stone-100 max-w-[200px] truncate">{p.name}</td>
-                  <td className="py-3 px-2 text-stone-400">{p.category}</td>
-                  <td className="py-3 px-2 text-stone-500">
+                  <td className="py-3 px-2 font-bold text-white max-w-[200px] truncate">{p.name}</td>
+                  <td className="py-3 px-2 text-slate-400">{p.category}</td>
+                  <td className="py-3 px-2 text-slate-500">
                     {p.originalPrice ? `₹${p.originalPrice}` : '—'}
                   </td>
                   <td className="py-3 px-2 font-bold text-amber-400">
                     {p.isCall ? 'CALL' : (p.isNetNet ? 'NET NET' : `₹${p.offerPrice}`)}
                   </td>
-                  <td className="py-3 px-2 text-stone-400">{p.packQuantity || p.packType || '1 Box'}</td>
+                  <td className="py-3 px-2 text-slate-400">{p.packQuantity || p.packType || '1 Box'}</td>
                   <td className="py-3 px-2">
                     <span className={`px-2 py-0.5 rounded font-bold ${
                       p.stock <= 20 ? 'bg-red-950 text-red-400 border border-red-800' : 'bg-green-950 text-green-400'
@@ -217,7 +217,7 @@ const AdminProducts = () => {
                   <td className="py-3 px-2 text-right">
                     <button
                       onClick={() => handleOpenEdit(p)}
-                      className="p-1.5 rounded-lg bg-stone-800 hover:bg-amber-500 hover:text-black text-stone-300 transition-colors"
+                      className="p-1.5 rounded-lg bg-slate-800 hover:bg-amber-500 hover:text-black text-slate-300 transition-colors"
                       title="Edit Product"
                     >
                       <Edit2 className="w-3.5 h-3.5" />
@@ -233,9 +233,9 @@ const AdminProducts = () => {
       {/* Add / Edit Product Modal */}
       {(editingProduct || isAddMode) && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#180a26] border border-amber-500/40 rounded-3xl p-6 sm:p-8 max-w-xl w-full max-h-[90vh] overflow-y-auto space-y-6">
-            <div className="flex items-center justify-between pb-3 border-b border-stone-800">
-              <h2 className="text-lg font-black text-stone-100">
+          <div className="bg-[#0b1633] border border-amber-500/40 rounded-3xl p-6 sm:p-8 max-w-xl w-full max-h-[90vh] overflow-y-auto space-y-6">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+              <h2 className="text-lg font-black text-white">
                 {isAddMode ? 'Add New Cracker Variety' : `Edit #${editingProduct.productNumber} ${editingProduct.name}`}
               </h2>
               <button
@@ -243,7 +243,7 @@ const AdminProducts = () => {
                   setEditingProduct(null);
                   setIsAddMode(false);
                 }}
-                className="text-stone-400 hover:text-white"
+                className="text-slate-400 hover:text-white"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -251,83 +251,83 @@ const AdminProducts = () => {
 
             <form onSubmit={handleSaveProduct} className="space-y-4 text-xs">
               <div>
-                <label className="block font-semibold text-stone-300 mb-1">Product Name</label>
+                <label className="block font-semibold text-slate-300 mb-1">Product Name</label>
                 <input
                   type="text"
                   required
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full bg-[#10051a] text-sm text-stone-100 p-2.5 rounded-xl border border-stone-800"
+                  className="w-full bg-[#040814] text-sm text-white p-2.5 rounded-xl border border-slate-800"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-semibold text-stone-300 mb-1">Original Price (₹)</label>
+                  <label className="block font-semibold text-slate-300 mb-1">Original Price (₹)</label>
                   <input
                     type="number"
                     value={formData.originalPrice}
                     onChange={(e) => setFormData({ ...formData, originalPrice: e.target.value })}
-                    className="w-full bg-[#10051a] text-sm text-stone-100 p-2.5 rounded-xl border border-stone-800"
+                    className="w-full bg-[#040814] text-sm text-white p-2.5 rounded-xl border border-slate-800"
                   />
                 </div>
                 <div>
-                  <label className="block font-semibold text-stone-300 mb-1">50% Offer Price (₹)</label>
+                  <label className="block font-semibold text-slate-300 mb-1">50% Offer Price (₹)</label>
                   <input
                     type="number"
                     value={formData.offerPrice}
                     onChange={(e) => setFormData({ ...formData, offerPrice: e.target.value })}
-                    className="w-full bg-[#10051a] text-sm text-stone-100 p-2.5 rounded-xl border border-stone-800"
+                    className="w-full bg-[#040814] text-sm text-white p-2.5 rounded-xl border border-slate-800"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-semibold text-stone-300 mb-1">Stock Quantity</label>
+                  <label className="block font-semibold text-slate-300 mb-1">Stock Quantity</label>
                   <input
                     type="number"
                     required
                     value={formData.stock}
                     onChange={(e) => setFormData({ ...formData, stock: e.target.value })}
-                    className="w-full bg-[#10051a] text-sm text-stone-100 p-2.5 rounded-xl border border-stone-800"
+                    className="w-full bg-[#040814] text-sm text-white p-2.5 rounded-xl border border-slate-800"
                   />
                 </div>
                 <div>
-                  <label className="block font-semibold text-stone-300 mb-1">Pack Quantity Specification</label>
+                  <label className="block font-semibold text-slate-300 mb-1">Pack Quantity Specification</label>
                   <input
                     type="text"
                     value={formData.packQuantity}
                     onChange={(e) => setFormData({ ...formData, packQuantity: e.target.value })}
-                    className="w-full bg-[#10051a] text-sm text-stone-100 p-2.5 rounded-xl border border-stone-800"
+                    className="w-full bg-[#040814] text-sm text-white p-2.5 rounded-xl border border-slate-800"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block font-semibold text-stone-300 mb-1">Description</label>
+                <label className="block font-semibold text-slate-300 mb-1">Description</label>
                 <textarea
                   rows="3"
                   value={formData.description}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                  className="w-full bg-[#10051a] text-sm text-stone-100 p-2.5 rounded-xl border border-stone-800"
+                  className="w-full bg-[#040814] text-sm text-white p-2.5 rounded-xl border border-slate-800"
                 />
               </div>
 
-              <div className="flex justify-end gap-3 pt-3 border-t border-stone-800">
+              <div className="flex justify-end gap-3 pt-3 border-t border-slate-800">
                 <button
                   type="button"
                   onClick={() => {
                     setEditingProduct(null);
                     setIsAddMode(false);
                   }}
-                  className="px-5 py-2.5 rounded-xl bg-stone-800 text-stone-300 font-bold"
+                  className="px-5 py-2.5 rounded-xl bg-slate-800 text-slate-300 font-bold"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-black"
+                  className="px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black"
                 >
                   Save Changes
                 </button>
