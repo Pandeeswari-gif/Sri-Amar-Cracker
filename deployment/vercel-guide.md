@@ -1,4 +1,4 @@
-# Vercel Frontend Deployment Guide — Sri Amar Crackers
+# Vercel Frontend Deployment Guide — AMARNATH CRACKERS
 
 This application is 100% prepared for instant Vercel deployment with client-side SPA routing (`vercel.json`) and responsive mobile optimizations.
 
@@ -7,7 +7,7 @@ This application is 100% prepared for instant Vercel deployment with client-side
    ```bash
    git init
    git add .
-   git commit -m "Initial commit - Sri Amar Crackers complete e-commerce platform"
+   git commit -m "Initial commit - AMARNATH CRACKERS complete e-commerce platform"
    git branch -M main
    git remote add origin https://github.com/<your-username>/sri-amar-crackers.git
    git push -u origin main

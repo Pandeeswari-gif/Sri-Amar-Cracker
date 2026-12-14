@@ -157,7 +157,7 @@ const HomePage = () => {
               </h1>
 
               <p className="text-sm sm:text-base lg:text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-                Welcome to <strong className="text-white">Sri Amar Crackers</strong> — your trusted Sivakasi fireworks store offering 117+ genuine catalog varieties and curated festival combo packs at verified <strong className="text-amber-300">50% special offer</strong> rates with safe All India delivery.
+                Welcome to <strong className="text-white">AMARNATH CRACKERS</strong> — your trusted Sivakasi fireworks store offering 117+ genuine catalog varieties and curated festival combo packs at verified <strong className="text-amber-300">50% special offer</strong> rates with safe All India delivery.
               </p>
 
               {/* Verified Offer & Delivery Pills */}
@@ -531,7 +531,7 @@ const HomePage = () => {
               What Our Customers Say
             </h2>
             <p className="text-xs sm:text-sm text-slate-400">
-              Approved reviews submitted by customers on Sri Amar Crackers products.
+              Approved reviews submitted by customers on AMARNATH CRACKERS products.
             </p>
           </div>
 
@@ -587,7 +587,7 @@ const HomePage = () => {
               <Phone className="w-4 h-4" /> Call: 7094183836
             </a>
             <a
-              href="https://wa.me/917094183836?text=Hello%20Sri%20Amar%20Crackers%2C%20I%20would%20like%20to%20enquire%20about%20ordering."
+              href="https://wa.me/917094183836?text=Hello%20AMARNATH%20CRACKERS%2C%20I%20would%20like%20to%20enquire%20about%20ordering."
               target="_blank"
               rel="noopener noreferrer"
               className="px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm flex items-center gap-2 transition-colors"

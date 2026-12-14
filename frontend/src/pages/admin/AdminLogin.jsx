@@ -40,7 +40,7 @@ const AdminLogin = () => {
           Admin Portal Access
         </h1>
         <p className="text-xs text-slate-400">
-          Sri Amar Crackers Store & Inventory Management
+          AMARNATH CRACKERS Store & Inventory Management
         </p>
       </div>
 

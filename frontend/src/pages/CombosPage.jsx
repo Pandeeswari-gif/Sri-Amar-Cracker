@@ -105,7 +105,7 @@ const CombosPage = () => {
         {COMBOS_DATA.map((combo) => {
           const savings = combo.originalPrice - combo.offerPrice;
           const whatsappUrl = `https://wa.me/917094183836?text=${encodeURIComponent(
-            `Hello Sri Amar Crackers, I would like to enquire about Combo #${combo.productNumber} (${combo.name} - ₹${combo.offerPrice}).`
+            `Hello AMARNATH CRACKERS, I would like to enquire about Combo #${combo.productNumber} (${combo.name} - ₹${combo.offerPrice}).`
           )}`;
 
           return (
@@ -219,7 +219,7 @@ const CombosPage = () => {
             <Phone className="w-4 h-4" /> Call 7094183836
           </a>
           <a
-            href="https://wa.me/917094183836?text=Hello%20Sri%20Amar%20Crackers%2C%20I%20would%20like%20to%20enquire%20about%20a%20custom%20combo%20order."
+            href="https://wa.me/917094183836?text=Hello%20AMARNATH%20CRACKERS%2C%20I%20would%20like%20to%20enquire%20about%20a%20custom%20combo%20order."
             target="_blank"
             rel="noopener noreferrer"
             className="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center gap-2 transition-colors"

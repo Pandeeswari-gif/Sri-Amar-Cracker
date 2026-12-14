@@ -1,10 +1,10 @@
-# Sri Amar Crackers — Full-Stack E-Commerce Platform
+# AMARNATH CRACKERS — Full-Stack E-Commerce Platform
 
 > **Celebrate Every Moment with Brighter Joy!**  
 > **Sivakasi • The Crackers Capital of India**  
 > **50% Special Offer • All India Delivery**
 
-A modern, mobile-first, production-ready full-stack e-commerce website built for **Sri Amar Crackers**, Sivakasi, Tamil Nadu.
+A modern, mobile-first, production-ready full-stack e-commerce website built for **AMARNATH CRACKERS**, Sivakasi, Tamil Nadu.
 
 - **Live Website:** [https://sri-amar-cracker.vercel.app/](https://sri-amar-cracker.vercel.app/)
 - **GitHub Repository:** [https://github.com/Pandeeswari-gif/Sri-Amar-Cracker](https://github.com/Pandeeswari-gif/Sri-Amar-Cracker)
@@ -76,7 +76,7 @@ npm run build
 ```bash
 git status
 git add .
-git commit -m "Redesign Sri Amar Crackers homepage and UI with navy-gold theme and English-only content"
+git commit -m "Update brand name to AMARNATH CRACKERS and remove delivery charge"
 git push origin main
 ```
 

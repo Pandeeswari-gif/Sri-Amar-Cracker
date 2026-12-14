@@ -13,7 +13,7 @@ const SafetyPage = () => {
           Safety & Responsible Use Guidelines
         </h1>
         <p className="text-sm text-slate-400">
-          Sri Amar Crackers is committed to safe, responsible, and joyous festival celebrations for every family.
+          AMARNATH CRACKERS is committed to safe, responsible, and joyous festival celebrations for every family.
         </p>
       </div>
 

@@ -45,7 +45,7 @@ const LoginPage = () => {
           <Sparkles className="w-3.5 h-3.5" /> Customer Account
         </div>
         <h1 className="text-3xl font-black text-white">
-          Sign In to Sri Amar
+          Sign In to AMARNATH CRACKERS
         </h1>
         <p className="text-xs text-slate-400">
           Access your festival cracker orders, saved wishlist and delivery addresses.

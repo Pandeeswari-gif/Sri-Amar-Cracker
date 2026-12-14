@@ -1,7 +1,7 @@
 {
   "name": "sri-amar-crackers-backend",
   "version": "1.0.0",
-  "description": "Backend API for Sri Amar Crackers e-commerce platform",
+  "description": "Backend API for AMARNATH CRACKERS e-commerce platform",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
@@ -11,7 +11,7 @@
     "test": "node scripts/verify.js"
   },
   "keywords": ["sri-amar-crackers", "ecommerce", "firecrackers", "sivakasi"],
-  "author": "Sri Amar Crackers",
+  "author": "AMARNATH CRACKERS",
   "license": "ISC",
   "dependencies": {
     "bcryptjs": "^2.4.3",

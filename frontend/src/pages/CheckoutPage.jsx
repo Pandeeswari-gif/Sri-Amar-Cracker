@@ -17,7 +17,7 @@ import { useToast } from '../components/Toast';
 import { placeOrder } from '../services/api';
 
 const CheckoutPage = () => {
-  const { cart, totalItems, subtotal, deliveryCharge, discount, total, appliedCoupon, clearCart, openWhatsAppOrder } = useCart();
+  const { cart, totalItems, subtotal, discount, total, appliedCoupon, clearCart, openWhatsAppOrder } = useCart();
   const { user } = useAuth();
   const { showToast } = useToast();
   const navigate = useNavigate();
@@ -395,12 +395,6 @@ const CheckoutPage = () => {
               <div className="flex justify-between text-slate-300">
                 <span>Subtotal ({totalItems} items):</span>
                 <span className="font-bold text-white">₹{subtotal}</span>
-              </div>
-              <div className="flex justify-between text-slate-300">
-                <span>Delivery:</span>
-                <span className="font-bold">
-                  {deliveryCharge === 0 ? <span className="text-green-400">FREE</span> : `₹${deliveryCharge}`}
-                </span>
               </div>
               {discount > 0 && (
                 <div className="flex justify-between text-green-400">

@@ -124,7 +124,7 @@ const Navbar = () => {
               <span>7094183836</span>
             </a>
             <a
-              href="https://wa.me/917094183836?text=Hello%20Sri%20Amar%20Crackers%2C%20I%20have%20an%20enquiry%20regarding%20firecrackers"
+              href="https://wa.me/917094183836?text=Hello%20AMARNATH%20CRACKERS%2C%20I%20have%20an%20enquiry%20regarding%20firecrackers"
               target="_blank"
               rel="noopener noreferrer"
               className="hidden md:flex items-center gap-1.5 text-emerald-400 hover:text-emerald-300 font-semibold transition-colors"
@@ -163,7 +163,7 @@ const Navbar = () => {
               </div>
               <div className="flex flex-col">
                 <span className="font-display text-lg sm:text-xl font-black tracking-wide text-white group-hover:text-amber-300 transition-colors uppercase leading-none">
-                  Sri Amar Crackers
+                  AMARNATH CRACKERS
                 </span>
                 <span className="text-[10px] font-bold text-amber-400 tracking-[0.18em] uppercase mt-1">
                   Sivakasi • Quality Fireworks

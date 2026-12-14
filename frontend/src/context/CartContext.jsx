@@ -104,8 +104,8 @@ export const CartProvider = ({ children }) => {
     return sum + (item.offerPrice * item.quantity);
   }, 0);
 
-  // Free delivery threshold ₹3000
-  const deliveryCharge = subtotal >= 3000 || subtotal === 0 ? 0 : 150;
+  // Delivery charge removed (orders calculated directly from item subtotal and coupon discount)
+  const deliveryCharge = 0;
 
   let discount = 0;
   if (appliedCoupon && subtotal > 0) {
@@ -138,7 +138,7 @@ export const CartProvider = ({ children }) => {
 
   // WhatsApp Message Generator
   const generateWhatsAppMessage = (customerName = '', customerCity = '') => {
-    const header = `🎆 *SRI AMAR CRACKERS — ONLINE ORDER* 🎆\nQuality Crackers For A Brighter Tomorrow\nSivakasi • 50% Special Offer\n--------------------------------\n`;
+    const header = `🎆 *AMARNATH CRACKERS — ONLINE ORDER* 🎆\nQuality Crackers For A Brighter Tomorrow\nSivakasi • 50% Special Offer\n--------------------------------\n`;
     
     let productLines = cart.map((item, idx) => {
       const priceText = item.isCall ? 'CALL FOR PRICE' : (item.isNetNet ? 'NET NET RATE' : `₹${item.offerPrice * item.quantity}`);
@@ -150,7 +150,7 @@ export const CartProvider = ({ children }) => {
       customerInfo = `\n--------------------------------\n*Customer Info:*\nName: ${customerName || 'Customer'}\nCity: ${customerCity || 'India'}\n`;
     }
 
-    const summary = `\n--------------------------------\n*Subtotal:* ₹${subtotal}\n*Delivery Charge:* ₹${deliveryCharge} ${deliveryCharge === 0 ? '(FREE)' : ''}\n${discount > 0 ? `*Coupon Discount (${appliedCoupon?.code}):* -₹${discount}\n` : ''}*Estimated Total:* ₹${total}\n--------------------------------\nHello Sri Amar Crackers, please confirm availability and finalize my order! Let Happiness Sparkle Always! ✨`;
+    const summary = `\n--------------------------------\n*Subtotal:* ₹${subtotal}\n${discount > 0 ? `*Coupon Discount (${appliedCoupon?.code}):* -₹${discount}\n` : ''}*Estimated Total:* ₹${total}\n--------------------------------\nHello AMARNATH CRACKERS, please confirm availability and finalize my order! Let Happiness Sparkle Always! ✨`;
 
     return encodeURIComponent(header + productLines + customerInfo + summary);
   };

@@ -12,7 +12,7 @@ const productsData = require('../data/productsData');
 
 const seedData = async () => {
   try {
-    console.log('🚀 Starting Sri Amar Crackers 2026 Database Seeding...');
+    console.log('🚀 Starting AMARNATH CRACKERS 2026 Database Seeding...');
     await connectDB();
 
     // 1. Seed Categories
@@ -47,14 +47,14 @@ const seedData = async () => {
     const existingAdmin = await User.findOne({ email: adminEmail });
     if (!existingAdmin) {
       await User.create({
-        name: 'Sri Amar Admin',
+        name: 'AMARNATH CRACKERS Admin',
         username: 'admin',
         email: adminEmail,
         phone: adminPhone,
         password: adminPassword,
         role: 'admin',
         addresses: [{
-          fullName: 'Sri Amar Crackers Store',
+          fullName: 'AMARNATH CRACKERS Store',
           phone: adminPhone,
           street: 'Sivakasi Mainroad, Thayilpatti',
           city: 'Thayilpatti',
@@ -151,7 +151,7 @@ const seedData = async () => {
       console.log(`✅ Seeded ${sampleReviews.length} initial verified customer reviews.`);
     }
 
-    console.log('\n🎉 ALL SRI AMAR CRACKERS DATA SUCCESSFULLY SEEDED!');
+    console.log('\n🎉 ALL AMARNATH CRACKERS DATA SUCCESSFULLY SEEDED!');
     await disconnectDB();
     process.exit(0);
   } catch (error) {

@@ -10,7 +10,7 @@ const EXPECTED_BUSINESS_ADDRESS = 'Sivakasi Mainroad, Thayilpatti, Sivakasi - 62
 const runVerification = async () => {
   let errors = 0;
   console.log('====================================================');
-  console.log('🔍 SRI AMAR CRACKERS — 2026 AUTOMATED VERIFICATION');
+  console.log('🔍 AMARNATH CRACKERS — 2026 AUTOMATED VERIFICATION');
   console.log('====================================================\n');
 
   try {

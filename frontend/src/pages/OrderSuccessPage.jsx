@@ -40,7 +40,7 @@ const OrderSuccessPage = () => {
   }, [orderId]);
 
   const whatsappMessage = encodeURIComponent(
-    `Hello Sri Amar Crackers, I have placed order #${orderId}. Please confirm my order status and delivery schedule. Let Happiness Sparkle Always!`
+    `Hello AMARNATH CRACKERS, I have placed order #${orderId}. Please confirm my order status and delivery schedule. Let Happiness Sparkle Always!`
   );
 
   return (
@@ -52,13 +52,13 @@ const OrderSuccessPage = () => {
           <CheckCircle2 className="w-10 h-10" />
         </div>
         <span className="inline-block px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 font-bold text-xs uppercase tracking-wider">
-          Sri Amar Crackers Sivakasi
+          AMARNATH CRACKERS Sivakasi
         </span>
         <h1 className="text-3xl sm:text-4xl font-black text-white">
           Order Successfully Placed!
         </h1>
         <p className="text-sm text-slate-300">
-          Thank you for choosing Sri Amar Crackers. Your festival celebration order is registered.
+          Thank you for choosing AMARNATH CRACKERS. Your festival celebration order is registered.
         </p>
       </div>
 

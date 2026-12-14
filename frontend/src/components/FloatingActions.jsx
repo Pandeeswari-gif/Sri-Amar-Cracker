@@ -32,7 +32,7 @@ const FloatingActions = () => {
 
       {/* Floating WhatsApp Quick Enquiry Button */}
       <a
-        href="https://wa.me/917094183836?text=Hello%20Sri%20Amar%20Crackers%2C%20I%20would%20like%20to%20enquire%20about%20firecrackers."
+        href="https://wa.me/917094183836?text=Hello%20AMARNATH%20CRACKERS%2C%20I%20would%20like%20to%20enquire%20about%20firecrackers."
         target="_blank"
         rel="noopener noreferrer"
         aria-label="WhatsApp Enquiry"

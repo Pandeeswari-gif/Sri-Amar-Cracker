@@ -37,7 +37,7 @@ const ContactPage = () => {
   };
 
   const whatsappDirect = `https://wa.me/917094183836?text=${encodeURIComponent(
-    `Hello Sri Amar Crackers, I am ${formData.name || 'a customer'}. ${formData.message || 'I would like to enquire about your fireworks catalog.'}`
+    `Hello AMARNATH CRACKERS, I am ${formData.name || 'a customer'}. ${formData.message || 'I would like to enquire about your fireworks catalog.'}`
   )}`;
 
   return (
@@ -49,7 +49,7 @@ const ContactPage = () => {
           Sivakasi Customer Support
         </span>
         <h1 className="font-display text-3xl sm:text-5xl font-black text-white">
-          Contact Sri Amar Crackers
+          Contact AMARNATH CRACKERS
         </h1>
         <p className="text-sm text-slate-400">
           Have questions about our 2026 catalog, combo packs, bulk pricing, or All India shipping? Reach out to our Sivakasi team directly.
@@ -107,7 +107,7 @@ const ContactPage = () => {
               </a>
 
               <a
-                href="https://wa.me/917094183836?text=Hello%20Sri%20Amar%20Crackers%2C%20I%20have%20an%20enquiry."
+                href="https://wa.me/917094183836?text=Hello%20AMARNATH%20CRACKERS%2C%20I%20have%20an%20enquiry."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center justify-center gap-2 transition-colors"

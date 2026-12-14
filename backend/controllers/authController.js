@@ -62,7 +62,7 @@ exports.register = async (req, res) => {
 
     res.status(201).json({
       success: true,
-      message: 'Account created successfully! Welcome to Sri Amar Crackers.',
+      message: 'Account created successfully! Welcome to AMARNATH CRACKERS.',
       token: generateToken(user._id),
       user: {
         id: user._id,

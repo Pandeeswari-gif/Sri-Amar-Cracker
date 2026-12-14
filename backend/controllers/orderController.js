@@ -85,8 +85,7 @@ exports.createOrder = async (req, res) => {
       await product.save();
     }
 
-    // Delivery calculation: Free delivery above ₹3000, else ₹150 nominal
-    const deliveryCharge = subtotal >= 3000 || subtotal === 0 ? 0 : 150;
+    const deliveryCharge = 0;
 
     // Apply coupon discount if any
     let discount = 0;

@@ -7,8 +7,7 @@ import {
   Minus,
   MessageCircle,
   ArrowRight,
-  Ticket,
-  Truck
+  Ticket
 } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
@@ -20,7 +19,6 @@ const CartPage = () => {
     cart,
     totalItems,
     subtotal,
-    deliveryCharge,
     discount,
     total,
     appliedCoupon,
@@ -89,10 +87,6 @@ const CartPage = () => {
     );
   }
 
-  const freeDeliveryThreshold = 3000;
-  const remainingForFreeDelivery = Math.max(0, freeDeliveryThreshold - subtotal);
-  const freeDeliveryPercent = Math.min(100, Math.round((subtotal / freeDeliveryThreshold) * 100));
-
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
 
@@ -112,27 +106,6 @@ const CartPage = () => {
         >
           <Trash2 className="w-4 h-4" /> Clear Cart
         </button>
-      </div>
-
-      {/* Free Delivery Meter */}
-      <div className="p-4 rounded-2xl navy-glass-card space-y-2">
-        <div className="flex items-center justify-between text-xs font-bold">
-          <span className="flex items-center gap-2 text-slate-200">
-            <Truck className="w-4 h-4 text-amber-400" />
-            {remainingForFreeDelivery === 0 ? (
-              <span className="text-emerald-400">You unlocked FREE All India Delivery!</span>
-            ) : (
-              <span>Add ₹{remainingForFreeDelivery} more to unlock FREE Delivery!</span>
-            )}
-          </span>
-          <span className="text-amber-400">{freeDeliveryPercent}%</span>
-        </div>
-        <div className="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
-          <div
-            className="h-full bg-gradient-to-r from-amber-500 to-emerald-500 transition-all duration-500 rounded-full"
-            style={{ width: `${freeDeliveryPercent}%` }}
-          />
-        </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -233,17 +206,6 @@ const CartPage = () => {
               <div className="flex justify-between text-slate-300">
                 <span>Subtotal ({totalItems} items):</span>
                 <span className="font-bold text-white">₹{subtotal}</span>
-              </div>
-
-              <div className="flex justify-between text-slate-300">
-                <span>All India Delivery:</span>
-                <span className="font-bold">
-                  {deliveryCharge === 0 ? (
-                    <span className="text-emerald-400">FREE</span>
-                  ) : (
-                    `₹${deliveryCharge}`
-                  )}
-                </span>
               </div>
 
               {discount > 0 && (

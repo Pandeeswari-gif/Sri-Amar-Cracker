@@ -1,4 +1,4 @@
-# MongoDB Atlas Setup Guide — Sri Amar Crackers
+# MongoDB Atlas Setup Guide — AMARNATH CRACKERS
 
 Follow these steps to connect your production MongoDB Atlas cluster:
 

@@ -74,7 +74,7 @@ const AdminDashboard = () => {
       <div className="p-6 sm:p-8 rounded-3xl bg-[#0b1633] border border-amber-500/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold uppercase mb-2">
-            <ShieldCheck className="w-3.5 h-3.5" /> Sri Amar Crackers Admin Control Center
+            <ShieldCheck className="w-3.5 h-3.5" /> AMARNATH CRACKERS Admin Control Center
           </div>
           <h1 className="text-2xl sm:text-4xl font-black text-white">
             Store Performance & Operations

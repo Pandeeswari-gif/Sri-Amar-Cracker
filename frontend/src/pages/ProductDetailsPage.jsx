@@ -105,8 +105,8 @@ const ProductDetailsPage = () => {
     if (navigator.share) {
       try {
         await navigator.share({
-          title: `Sri Amar Crackers — ${product.name}`,
-          text: `Check out ${product.name} at Sri Amar Crackers Sivakasi!`,
+          title: `AMARNATH CRACKERS — ${product.name}`,
+          text: `Check out ${product.name} at AMARNATH CRACKERS Sivakasi!`,
           url: window.location.href
         });
       } catch (e) {
@@ -150,7 +150,7 @@ const ProductDetailsPage = () => {
   };
 
   const whatsappEnquiryUrl = `https://wa.me/917094183836?text=${encodeURIComponent(
-    `Hello Sri Amar Crackers, I would like to enquire about #${product.productNumber} ${product.name} (Qty: ${quantity}).`
+    `Hello AMARNATH CRACKERS, I would like to enquire about #${product.productNumber} ${product.name} (Qty: ${quantity}).`
   )}`;
 
   return (
@@ -257,7 +257,7 @@ const ProductDetailsPage = () => {
             </div>
 
             <p className="text-sm text-slate-300 leading-relaxed">
-              {product.description || 'Quality Sivakasi fireworks direct from Sri Amar Crackers.'}
+              {product.description || 'Quality Sivakasi fireworks direct from AMARNATH CRACKERS.'}
             </p>
 
             <div className="flex items-center gap-2 text-xs font-semibold text-emerald-400 pt-1">
@@ -381,7 +381,7 @@ const ProductDetailsPage = () => {
               Customer Reviews
             </h2>
             <p className="text-xs text-slate-400 mt-0.5">
-              Verified reviews submitted by Sri Amar Crackers customers.
+              Verified reviews submitted by AMARNATH CRACKERS customers.
             </p>
           </div>
           <div className="text-xs font-bold text-amber-400 bg-amber-500/15 px-3 py-1.5 rounded-lg border border-amber-500/30">

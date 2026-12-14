@@ -67,7 +67,7 @@ app.use('/api', limiter);
 app.get('/api/health', (req, res) => {
   res.json({
     status: 'ONLINE',
-    service: 'Sri Amar Crackers E-Commerce Backend',
+    service: 'AMARNATH CRACKERS E-Commerce Backend',
     tagline: 'Celebrate Every Moment with Brighter Joy!',
     location: 'Sivakasi Mainroad, Thayilpatti, Sivakasi - 626126',
     contact: '7094183836',
@@ -90,7 +90,7 @@ app.post('/api/contact', (req, res) => {
   console.log(`📩 New Customer Enquiry from ${name} (${phone}): ${subject || 'General'} - ${message}`);
   res.status(201).json({
     success: true,
-    message: 'Your enquiry has been received by Sri Amar Crackers. Our Sivakasi team will contact you shortly.'
+    message: 'Your enquiry has been received by AMARNATH CRACKERS. Our Sivakasi team will contact you shortly.'
   });
 });
 
@@ -126,6 +126,6 @@ app.use((err, req, res, next) => {
 const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
-  console.log(`🎇 Sri Amar Crackers Backend running on port ${PORT}`);
+  console.log(`🎇 AMARNATH CRACKERS Backend running on port ${PORT}`);
   console.log(`✨ Sivakasi • Quality Crackers For A Brighter Tomorrow`);
 });

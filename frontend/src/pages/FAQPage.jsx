@@ -3,7 +3,7 @@ import { ChevronDown, HelpCircle, Phone, MessageCircle } from 'lucide-react';
 
 const FAQS = [
   {
-    q: 'How do I place an order on Sri Amar Crackers?',
+    q: 'How do I place an order on AMARNATH CRACKERS?',
     a: 'You can browse our catalog of 117 crackers and 6 combo packs, add your desired products to the shopping cart, and proceed to checkout by providing your delivery address. Alternatively, you can use our instant WhatsApp Order button to send your cart details directly to 7094183836.'
   },
   {

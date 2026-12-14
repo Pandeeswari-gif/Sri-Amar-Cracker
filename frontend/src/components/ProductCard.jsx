@@ -45,7 +45,7 @@ const ProductCard = ({ product }) => {
   };
 
   const enquiryMessage = encodeURIComponent(
-    `Hello Sri Amar Crackers, I would like to enquire about #${product.productNumber} ${product.name} (${product.category}).`
+    `Hello AMARNATH CRACKERS, I would like to enquire about #${product.productNumber} ${product.name} (${product.category}).`
   );
   const whatsappUrl = `https://wa.me/917094183836?text=${enquiryMessage}`;
   const detailsPath = `/product/${product._id || product.productNumber}`;
@@ -122,7 +122,7 @@ const ProductCard = ({ product }) => {
           </Link>
 
           <p className="text-xs text-slate-400 line-clamp-2 leading-relaxed min-h-[2rem]">
-            {product.description || 'Quality Sivakasi fireworks direct from Sri Amar Crackers.'}
+            {product.description || 'Quality Sivakasi fireworks direct from AMARNATH CRACKERS.'}
           </p>
         </div>
 

@@ -19,8 +19,8 @@ const Footer = () => {
     if (navigator.share) {
       try {
         await navigator.share({
-          title: 'Sri Amar Crackers — Celebrate Every Moment with Brighter Joy!',
-          text: 'Check out Sri Amar Crackers for quality Sivakasi fireworks, 50% special offer, and All India delivery!',
+          title: 'AMARNATH CRACKERS — Celebrate Every Moment with Brighter Joy!',
+          text: 'Check out AMARNATH CRACKERS for quality Sivakasi fireworks, 50% special offer, and All India delivery!',
           url: shareUrl
         });
       } catch (e) {
@@ -44,7 +44,7 @@ const Footer = () => {
                 <Sparkles className="w-5 h-5 text-slate-950 stroke-[2.5]" />
               </div>
               <span className="font-display text-xl font-black text-white tracking-wide uppercase">
-                Sri Amar Crackers
+                AMARNATH CRACKERS
               </span>
             </div>
             <p className="text-xs font-bold text-amber-400 tracking-wider uppercase">
@@ -57,7 +57,7 @@ const Footer = () => {
             {/* Working Social & Direct Action Links */}
             <div className="flex items-center gap-2.5 pt-2">
               <a
-                href="https://wa.me/917094183836?text=Hello%20Sri%20Amar%20Crackers%2C%20I%20would%20like%20to%20enquire%20about%20crackers."
+                href="https://wa.me/917094183836?text=Hello%20AMARNATH%20CRACKERS%2C%20I%20would%20like%20to%20enquire%20about%20crackers."
                 target="_blank"
                 rel="noopener noreferrer"
                 title="WhatsApp"
@@ -223,7 +223,7 @@ const Footer = () => {
               Let Happiness Sparkle Always!
             </span>
             <p className="mt-1 text-slate-500">
-              © {new Date().getFullYear()} Sri Amar Crackers, Sivakasi. All rights reserved.
+              © {new Date().getFullYear()} AMARNATH CRACKERS, Sivakasi. All rights reserved.
             </p>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-5">

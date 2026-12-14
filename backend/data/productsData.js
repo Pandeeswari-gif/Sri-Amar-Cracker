@@ -1617,7 +1617,7 @@ const productsData = [
     priceDisplay: 'CALL FOR PRICE',
     packType: '1 Box',
     packQuantity: '15 Shots',
-    description: '15 shot sky rider special aerial cake. Contact Sri Amar Crackers for best rates.',
+    description: '15 shot sky rider special aerial cake. Contact AMARNATH CRACKERS for best rates.',
     images: ['https://images.unsplash.com/photo-1498931299472-f7a63a5a1cfa?w=500&auto=format&fit=crop&q=60'],
     stock: 100,
     isAvailable: true,

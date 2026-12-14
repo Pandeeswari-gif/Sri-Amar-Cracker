@@ -98,7 +98,7 @@ const ShopPage = () => {
             <Sparkles className="w-3.5 h-3.5 text-orange-400" /> Sivakasi 2026 Verified Catalog
           </div>
           <h1 className="font-display text-2xl sm:text-4xl font-black text-white">
-            Sri Amar Crackers Store
+            AMARNATH CRACKERS Store
           </h1>
           <p className="text-xs sm:text-sm text-slate-300 mt-1">
             Browse all 117 genuine Sivakasi firecracker varieties and 6 official combo packs at 50% special offer rates.

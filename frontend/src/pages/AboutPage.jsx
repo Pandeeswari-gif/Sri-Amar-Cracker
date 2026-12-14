@@ -12,7 +12,7 @@ const AboutPage = () => {
           Sivakasi • The Crackers Capital of India
         </span>
         <h1 className="text-3xl sm:text-5xl font-black text-white">
-          About Sri Amar Crackers
+          About AMARNATH CRACKERS
         </h1>
         <p className="text-base sm:text-lg text-amber-400 font-bold uppercase">
           QUALITY CRACKERS FOR A BRIGHTER TOMORROW
@@ -22,7 +22,7 @@ const AboutPage = () => {
       {/* Main Story Content */}
       <div className="p-8 sm:p-10 rounded-3xl bg-[#0b1633] border border-amber-500/30 space-y-6 text-slate-300 text-sm sm:text-base leading-relaxed">
         <p>
-          Welcome to <strong className="text-white font-bold">Sri Amar Crackers</strong>, located at Sivakasi Mainroad, Thayilpatti, Sivakasi. Sivakasi is globally renowned as the Crackers Capital of India, celebrated for its craftsmanship in producing traditional and innovative festival fireworks.
+          Welcome to <strong className="text-white font-bold">AMARNATH CRACKERS</strong>, located at Sivakasi Mainroad, Thayilpatti, Sivakasi. Sivakasi is globally renowned as the Crackers Capital of India, celebrated for its craftsmanship in producing traditional and innovative festival fireworks.
         </p>
 
         <p>
@@ -50,7 +50,7 @@ const AboutPage = () => {
         </div>
 
         <p>
-          We preserve 117 authentic Sivakasi catalog cracker varieties along with 6 curated festival combo packs. Whether you are looking for soft child-friendly novelty fountains, glistening sparklers, high-altitude aerial multi-colour shots, or classic sound crackers, Sri Amar Crackers provides quality you can rely on.
+          We preserve 117 authentic Sivakasi catalog cracker varieties along with 6 curated festival combo packs. Whether you are looking for soft child-friendly novelty fountains, glistening sparklers, high-altitude aerial multi-colour shots, or classic sound crackers, AMARNATH CRACKERS provides quality you can rely on.
         </p>
 
         <div className="pt-4 border-t border-slate-800 text-center font-bold text-amber-300 text-base">
